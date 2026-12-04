@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIGISPRINT - Social Media Services</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #080d18;
+    color: white;
+}
+
+header {
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #101a2d;
+    border-bottom: 1px solid #3662a5;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #39a9ff;
+}
+
+.logo span {
+    color: white;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 20px;
+    background: linear-gradient(135deg,#10284c,#080d18);
+}
+
+.hero h1 {
+    font-size: 43px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #39a9ff;
+}
+
+.hero p {
+    color: #b5c5dc;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 18px;
+}
+
+.product {
+    background: #121e32;
+    padding: 25px;
+    border: 1px solid #263b59;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.product h3 {
+    margin: 12px 0;
+}
+
+.product p {
+    color: #39a9ff;
+    font-weight: bold;
+}
+
+.order-box {
+    background: #121e32;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #263b59;
+    max-width: 600px;
+    margin: auto;
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #344b6c;
+    background: #080d18;
+    color: white;
+    outline: none;
+}
+
+.total {
+    background: #080d18;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+}
+
+.total strong {
+    color: #39a9ff;
+}
+
+.qris {
+    margin-top: 20px;
+    padding: 20px;
+    background: #080d18;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.qris img {
+    width: 200px;
+    max-width: 100%;
+    display: block;
+    margin: 15px auto;
+    border-radius: 8px;
+}
+
+.qris input {
+    margin-top: 12px;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 9px;
+    background: #1597ff;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0874d0;
+}
+
+footer {
+    background: #101a2d;
+    padding: 25px;
+    text-align: center;
+    color: #9eafc8;
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">DIGI<span>SPRINT</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#produk">Produk</a>
+        <a href="#order">Order</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>BOOST YOUR <span>SOCIAL MEDIA</span></h1>
+    <p>
+        Tingkatkan popularitas akun Instagram dan TikTok kamu
+        bersama DIGISPRINT.
+        <br>Fast Service • Easy Order • Affordable Price
+    </p>
+</section>
+
+<section class="container" id="produk">
+    <div class="section-title">
+        <h2>OUR SERVICES</h2>
+        <p style="color:#9eafc8;margin-top:10px">
+            Pilih layanan sesuai kebutuhanmu
+        </p>
+    </div>
+
+    <div class="products">
+        <div class="product">
+            <h3>Instagram Followers</h3>
+            <p>Rp11.700 / 1.000</p>
+        </div>
+
+        <div class="product">
+            <h3>Instagram Likes</h3>
+            <p>Rp5.000 / 1.000</p>
+        </div>
+
+        <div class="product">
+            <h3>TikTok Followers</h3>
+            <p>Rp20.000 / 1.000</p>
+        </div>
+
+        <div class="product">
+            <h3>TikTok Likes</h3>
+            <p>Rp10.500 / 1.000</p>
+        </div>
+    </div>
+</section>
+
+<section class="container" id="order">
+    <div class="section-title">
+        <h2>FORM PEMESANAN</h2>
+        <p style="color:#9eafc8;margin-top:10px">
+            Isi data pesanan dengan benar
+        </p>
+    </div>
+
+    <div class="order-box">
+
+        <label>Kategori Produk</label>
+        <select id="kategori" onchange="hitungTotal()">
+            <option value="Instagram Followers">Instagram Followers</option>
+            <option value="Instagram Likes">Instagram Likes</option>
+            <option value="TikTok Followers">TikTok Followers</option>
+            <option value="TikTok Likes">TikTok Likes</option>
+        </select>
+
+        <label>Username Akun</label>
+        <input type="text" id="username"
+        placeholder="Contoh: @username">
+
+        <label>Jumlah Pesanan</label>
+        <input type="number" id="jumlah"
+        placeholder="Minimal 100" min="100"
+        step="1000" oninput="hitungTotal()">
+
+        <div class="total">
+            <span>Total Pembayaran</span>
+            <strong id="total">Rp0</strong>
+        </div>
+
+        <div class="qris">
+            <h3>PEMBAYARAN QRIS</h3>
+            <p style="color:#9eafc8;margin-top:10px">
+                Scan QRIS untuk melakukan pembayaran
+            </p>
+
+            <!-- GANTI FOTO INI DENGAN QRIS MILIKMU -->
+            <img src="qris digi.jpeg" alt="QRIS DIGISPRINT"
+            onerror="this.style.display='none'">
+
+            <p style="color:#ffcc66;font-size:13px">
+                Pastikan pembayaran sesuai total pesanan.
+            </p>
+
+            <label style="text-align:left">
+                Upload Bukti Pembayaran
+            </label>
+
+            <input type="file" id="bukti"
+            accept="image/*">
+        </div>
+
+        <button onclick="pesanWhatsApp()">
+            PESAN SEKARANG VIA WHATSAPP
+        </button>
+
+    </div>
+</section>
+
+<footer>
+    <h3>DIGISPRINT</h3>
+    <p style="margin-top:10px">
+        © 2026 DIGISPRINT. All Rights Reserved. by sae
+    </p>
+</footer>
+
+<script>
+
+const harga = {
+    "Instagram Followers": 11700,
+    "Instagram Likes": 5000,
+    "TikTok Followers": 20000,
+    "TikTok Likes": 10500
+};
+
+function hitungTotal() {
+
+    let kategori = document.getElementById("kategori").value;
+    let jumlah = Number(document.getElementById("jumlah").value);
+
+    let total = (jumlah / 1000) * harga[kategori];
+
+    document.getElementById("total").innerText =
+        "Rp" + total.toLocaleString("id-ID");
+}
+
+function pesanWhatsApp() {
+
+    let kategori = document.getElementById("kategori").value;
+    let username = document.getElementById("username").value.trim();
+    let jumlah = Number(document.getElementById("jumlah").value);
+    let bukti = document.getElementById("bukti").files[0];
+
+    if (!username || !jumlah || jumlah < 1000 || jumlah % 1000 !== 0) {
+        alert("Lengkapi username dan jumlah pesanan minimal 1.000 dengan kelipatan 1.000!");
+        return;
+    }
+
+    if (!bukti) {
+        alert("Silakan upload bukti pembayaran terlebih dahulu!");
+        return;
+    }
+
+    let total = (jumlah / 1000) * harga[kategori];
+
+    let pesan =
+`HALO DIGISPRINT, SAYA INGIN MEMBELI!
+
+Kategori: ${kategori}
+Username: ${username}
+Jumlah Pesanan: ${jumlah.toLocaleString("id-ID")}
+Harga: Rp${harga[kategori].toLocaleString("id-ID")} / 1000
+Total Pembayaran: Rp${total.toLocaleString("id-ID")}
+
+Saya sudah melakukan pembayaran QRIS.
+Bukti pembayaran akan saya kirimkan melalui chat WhatsApp.
+
+Mohon diproses, terima kasih!`;
+
+    let nomor = "https://wa.me/qr/WOBS3XTW6L3RI1";
+
+    let url = nomor + "?text=" + encodeURIComponent(pesan);
+
+    window.open(url, "_blank");
+
+}
+
+</script>
+
+</body>
+</html>
