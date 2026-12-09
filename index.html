@@ -3,95 +3,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kas Online Kelas XII TKRO 1 - SMK 11 Maret Cikarang Barat</title>
+    <title>Kas Online Kelas XII TKRO 1 - SMK 11 MARET CIKARANG BARAT</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f1f5f9;
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-        @media print {
-            .no-print {
-                display: none !important;
-            }
-            body {
-                background-color: white !important;
-            }
-            .shadow-sm, .shadow-md, .shadow-lg {
-                box-shadow: none !important;
-                border: 1px solid #e2e8f0 !important;
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    }
+                }
             }
         }
-    </style>
+    </script>
 </head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
-    <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+    <!-- Toast Notification Container (Pengganti alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-    <!-- Header & Identitas Kelas -->
-    <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white shadow-lg border-b-4 border-amber-500 sticky top-0 z-30">
+    <!-- Header / Navbar -->
+    <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white shadow-lg sticky top-0 z-30 border-b border-blue-900/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                <!-- Brand / Identitas -->
-                <div class="flex items-center gap-3.5">
-                    <div class="bg-amber-500 text-slate-950 p-2.5 rounded-xl shadow-md shrink-0 flex items-center justify-center">
-                        <i data-lucide="wrench" class="w-7 h-7 stroke-[2.5]"></i>
+                <!-- Identitas Kelas -->
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div class="bg-blue-600/20 border border-blue-400/30 p-3 rounded-xl text-blue-300 shrink-0 shadow-inner">
+                        <i class="fa-solid fa-wallet text-2xl"></i>
                     </div>
                     <div>
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <h1 class="text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight text-white">
-                                Kas Online Kelas XII TKRO 1
-                            </h1>
-                            <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-full">
-                                Transparan
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="bg-blue-500/20 text-blue-300 border border-blue-400/30 text-xs font-semibold px-2.5 py-0.5 rounded-full tracking-wide uppercase">
+                                Transparansi Keuangan Kelas
+                            </span>
+                            <span id="role-badge" class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                                <i class="fa-solid fa-eye mr-1"></i>Mode Publik (Lihat Saja)
                             </span>
                         </div>
-                        <p class="text-xs sm:text-sm text-slate-300 mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-                            <span class="font-medium text-amber-400">SMK 11 Maret Cikarang Barat</span>
-                            <span class="text-slate-500">•</span>
-                            <span>Wali Kelas: <strong class="text-white">Bu Tita</strong></span>
+                        <h1 class="text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight text-white mt-1">
+                            Kas Online Kelas XII TKRO 1 — SMK 11 MARET CIKARANG BARAT
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1">
+                            <span><i class="fa-solid fa-chalkboard-user text-blue-400 mr-1.5"></i>Wali Kelas: <strong class="text-white font-semibold">Bu Tita</strong></span>
+                            <span><i class="fa-solid fa-users text-blue-400 mr-1.5"></i>Total Siswa: <strong class="text-white font-semibold">24 Siswa</strong></span>
+                            <span id="sync-status" class="text-xs text-slate-400"><i class="fa-solid fa-circle-notch fa-spin mr-1"></i>Menghubungkan database...</span>
                         </p>
                     </div>
                 </div>
 
-                <!-- Status Mode & Tombol Login/Logout -->
-                <div class="flex items-center justify-between md:justify-end gap-3 pt-2 md:pt-0 border-t border-slate-800 md:border-none no-print">
-                    <!-- Indikator Mode -->
-                    <div id="mode-badge" class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800/90 text-slate-300 border border-slate-700">
-                        <span id="mode-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span id="mode-text">Mode Pengunjung (Lihat Saja)</span>
-                    </div>
+                <!-- Tombol Aksi Header -->
+                <div class="flex items-center gap-2.5 self-end md:self-center">
+                    <a href="https://docs.google.com/spreadsheets/d/1zJ8tTIym9GetNm2h138p6HFgSIy64-oMpvYd-Kw5d5c/edit?usp=sharing" target="_blank" rel="noopener noreferrer"
+                       class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+                        <i class="fa-solid fa-file-excel"></i>
+                        <span class="hidden sm:inline">Buka Google Sheet</span>
+                        <span class="sm:hidden">Spreadsheet</span>
+                    </a>
 
-                    <!-- Tombol Login Admin -->
-                    <button id="btn-open-login" onclick="openLoginModal()" class="flex items-center gap-2 bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shadow transition cursor-pointer">
-                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    <button id="btn-open-login" onclick="openLoginModal()"
+                            class="bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+                        <i class="fa-solid fa-lock"></i>
                         <span>Login Admin</span>
                     </button>
 
-                    <!-- Tombol Logout Admin (Hidden by default) -->
-                    <button id="btn-logout" onclick="handleLogout()" class="hidden flex items-center gap-2 bg-rose-600 hover:bg-rose-500 active:bg-rose-700 text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl shadow transition cursor-pointer">
-                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <button id="btn-logout" onclick="logoutAdmin()"
+                            class="hidden bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+                        <i class="fa-solid fa-right-from-bracket"></i>
                         <span>Logout Admin</span>
                     </button>
                 </div>
@@ -99,809 +88,780 @@
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- Konten Utama -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-grow w-full">
 
-        <!-- Loading Banner -->
-        <div id="loading-banner" class="bg-blue-50 border border-blue-200 text-blue-800 px-4 py-3 rounded-xl flex items-center gap-3 text-sm">
-            <i data-lucide="loader-2" class="w-5 h-5 animate-spin text-blue-600"></i>
-            <span>Menghubungkan ke database kas kelas secara real-time...</span>
-        </div>
-
-        <!-- Admin Quick Action Bar (Hanya muncul saat Admin Login) -->
-        <div id="admin-toolbar" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 shadow-sm no-print">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <div class="bg-amber-500 text-slate-950 p-2 rounded-xl">
-                        <i data-lucide="key-round" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h2 class="text-sm font-bold text-slate-900">Panel Kontrol Bendahara / Admin</h2>
-                        <p class="text-xs text-slate-600">Anda masuk sebagai <strong class="text-slate-900">admin_tkro1</strong>. Perubahan langsung tersimpan & tampil real-time ke seluruh kelas.</p>
-                    </div>
+        <!-- PANEL KONTROL ADMIN (Tersembunyi secara default, muncul jika Admin Login) -->
+        <section id="admin-panel" class="hidden bg-white rounded-2xl shadow-md border-2 border-blue-600 overflow-hidden transition-all">
+            <div class="bg-blue-600 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-user-shield text-lg"></i>
+                    <h2 class="font-bold text-base sm:text-lg">Panel Kontrol Bendahara / Admin (XII TKRO 1)</h2>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="openTransactionModal('pemasukan')" class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
-                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                        <span>Pemasukan Lain</span>
-                    </button>
-                    <button onclick="openTransactionModal('pengeluaran')" class="flex items-center gap-1.5 bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
-                        <i data-lucide="minus-circle" class="w-4 h-4"></i>
-                        <span>Catat Pengeluaran</span>
-                    </button>
-                    <button onclick="openNominalSettingModal()" class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
-                        <i data-lucide="settings" class="w-4 h-4"></i>
-                        <span>Tarif Kas (<span id="label-tarif-btn">Rp 5.000</span>)</span>
+                <div class="flex items-center gap-2">
+                    <button onclick="openWebhookModal()" class="bg-blue-800 hover:bg-blue-900 text-white text-xs font-medium px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-link"></i> Pengaturan Google Spreadsheet Sync
                     </button>
                 </div>
             </div>
-        </div>
 
-        <!-- Dashboard Ringkasan Keuangan -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- Card 1: Total Saldo Kas -->
-            <div class="bg-gradient-to-br from-blue-950 to-slate-900 text-white rounded-2xl p-5 shadow-md border border-blue-900 relative overflow-hidden">
-                <div class="absolute -right-4 -bottom-4 opacity-10">
-                    <i data-lucide="wallet" class="w-28 h-28"></i>
-                </div>
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Saldo Kas Saat Ini</span>
-                    <div class="p-2 bg-amber-500/20 text-amber-400 rounded-xl">
-                        <i data-lucide="wallet" class="w-5 h-5"></i>
+            <div class="p-5 sm:p-6">
+                <form id="transaction-form" onsubmit="handleAddTransaction(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4">
+                    <!-- Pilih Jenis Transaksi -->
+                    <div class="lg:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Jenis Transaksi</label>
+                        <select id="tx-type" onchange="toggleStudentSelect()" required
+                                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-medium focus:border-blue-600 focus:bg-white focus:outline-none">
+                            <option value="MASUK">Pemasukan (+)</option>
+                            <option value="KELUAR">Pengeluaran (-)</option>
+                        </select>
                     </div>
-                </div>
-                <div id="stat-saldo" class="text-2xl sm:text-3xl font-extrabold mt-3 tracking-tight">Rp 0</div>
-                <p class="text-xs text-slate-300 mt-1.5 flex items-center gap-1">
-                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
-                    <span>Dana bersih tersedia di kas</span>
-                </p>
-            </div>
 
-            <!-- Card 2: Total Pemasukan -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Pemasukan</span>
-                    <div class="p-2 bg-emerald-50 text-emerald-600 rounded-xl">
-                        <i data-lucide="trending-up" class="w-5 h-5"></i>
+                    <!-- Pilih Nama Siswa / Keterangan -->
+                    <div class="lg:col-span-4" id="student-select-wrapper">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nama Siswa (24 Siswa)</label>
+                        <select id="tx-student"
+                                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm focus:border-blue-600 focus:bg-white focus:outline-none">
+                            <option value="">-- Pilih Nama Siswa --</option>
+                            <option value="UMUM">Pemasukan Umum / Lainnya</option>
+                        </select>
                     </div>
-                </div>
-                <div id="stat-pemasukan" class="text-2xl font-bold text-emerald-600 mt-3">Rp 0</div>
-                <p id="stat-pemasukan-sub" class="text-xs text-slate-500 mt-1.5">Iuran siswa & pemasukan lain</p>
-            </div>
 
-            <!-- Card 3: Total Pengeluaran -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Pengeluaran</span>
-                    <div class="p-2 bg-rose-50 text-rose-600 rounded-xl">
-                        <i data-lucide="trending-down" class="w-5 h-5"></i>
+                    <!-- Keterangan Pengeluaran / Tambahan -->
+                    <div class="lg:col-span-4 hidden" id="expense-desc-wrapper">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Keterangan Pengeluaran</label>
+                        <input type="text" id="tx-desc" placeholder="Contoh: Beli spidol, fotokopi, dll"
+                               class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm focus:border-blue-600 focus:bg-white focus:outline-none">
                     </div>
-                </div>
-                <div id="stat-pengeluaran" class="text-2xl font-bold text-rose-600 mt-3">Rp 0</div>
-                <p id="stat-pengeluaran-sub" class="text-xs text-slate-500 mt-1.5">Kebutuhan kelas & operasional</p>
-            </div>
 
-            <!-- Card 4: Jumlah Siswa -->
-            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Anggota Kelas</span>
-                    <div class="p-2 bg-blue-50 text-blue-700 rounded-xl">
-                        <i data-lucide="users" class="w-5 h-5"></i>
+                    <!-- Nominal -->
+                    <div class="lg:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nominal (Rp)</label>
+                        <input type="number" id="tx-amount" min="500" step="500" required placeholder="10000"
+                               class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold focus:border-blue-600 focus:bg-white focus:outline-none">
                     </div>
-                </div>
-                <div class="text-2xl font-bold text-slate-900 mt-3">24 Siswa</div>
-                <p class="text-xs text-slate-500 mt-1.5">Iuran wajib: <strong id="stat-tarif-text" class="text-slate-700">Rp 5.000</strong> / minggu</p>
+
+                    <!-- Tanggal -->
+                    <div class="lg:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Tanggal</label>
+                        <input type="date" id="tx-date" required
+                               class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm focus:border-blue-600 focus:bg-white focus:outline-none">
+                    </div>
+
+                    <!-- Catatan -->
+                    <div class="lg:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Catatan</label>
+                        <input type="text" id="tx-note" placeholder="Minggu ke-1 / Lunas"
+                               class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm focus:border-blue-600 focus:bg-white focus:outline-none">
+                    </div>
+
+                    <!-- Tombol Submit -->
+                    <div class="sm:col-span-2 lg:col-span-12 flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                        <p class="text-xs text-slate-500">
+                            <i class="fa-solid fa-circle-info text-blue-500 mr-1"></i>
+                            Transaksi yang disimpan akan otomatis memperbarui Saldo Kas, Status Siswa, dan dikirim ke Google Spreadsheet jika Webhook aktif.
+                        </p>
+                        <button type="submit" id="btn-submit-tx"
+                                class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-6 py-2.5 rounded-xl shadow transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus-circle"></i>
+                            <span>Simpan Transaksi Kas</span>
+                        </button>
+                    </div>
+                </form>
             </div>
         </section>
 
-        <!-- Navigation Tabs & Export Actions -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-2 rounded-2xl shadow-sm border border-slate-200/80 no-print">
-            <div class="flex items-center gap-1.5">
-                <button id="tab-btn-siswa" onclick="switchTab('siswa')" class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-900 text-white shadow-sm cursor-pointer">
-                    <i data-lucide="clipboard-check" class="w-4 h-4 text-amber-400"></i>
-                    <span>Kas 24 Siswa</span>
-                </button>
-                <button id="tab-btn-mutasi" onclick="switchTab('mutasi')" class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-600 hover:bg-slate-100 cursor-pointer">
-                    <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
-                    <span>Mutasi Pemasukan & Pengeluaran</span>
-                    <span id="badge-tx-count" class="bg-slate-200 text-slate-700 text-[11px] px-2 py-0.5 rounded-full">0</span>
-                </button>
+        <!-- KARTU RINGKASAN KPI -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Saldo Akhir Kas -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Saldo Akhir Kas</p>
+                    <h3 id="kpi-balance" class="text-2xl font-extrabold text-slate-900 mt-1">Rp 0</h3>
+                    <p class="text-xs text-blue-600 font-medium mt-1">Dana tersedia saat ini</p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-vault"></i>
+                </div>
             </div>
 
-            <!-- Export & Cetak untuk Wali Kelas Bu Tita -->
-            <div class="flex items-center gap-2 px-2 sm:px-0">
-                <button onclick="exportToCSV()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition cursor-pointer" title="Download Laporan Excel/CSV">
-                    <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-                    <span>Export CSV</span>
-                </button>
-                <button onclick="window.print()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition cursor-pointer" title="Cetak Laporan untuk Wali Kelas">
-                    <i data-lucide="printer" class="w-4 h-4"></i>
-                    <span>Cetak Laporan</span>
-                </button>
+            <!-- Total Pemasukan -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Pemasukan</p>
+                    <h3 id="kpi-income" class="text-2xl font-extrabold text-emerald-600 mt-1">Rp 0</h3>
+                    <p class="text-xs text-slate-500 mt-1">Akumulasi iuran masuk</p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                </div>
             </div>
+
+            <!-- Total Pengeluaran -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Pengeluaran</p>
+                    <h3 id="kpi-expense" class="text-2xl font-extrabold text-rose-600 mt-1">Rp 0</h3>
+                    <p class="text-xs text-slate-500 mt-1">Keperluan operasional kelas</p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-arrow-trend-down"></i>
+                </div>
+            </div>
+
+            <!-- Jumlah Siswa Lunas -->
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Status Siswa Lunas</p>
+                    <h3 id="kpi-paid-count" class="text-2xl font-extrabold text-indigo-600 mt-1">0 / 24</h3>
+                    <p id="kpi-paid-percent" class="text-xs text-slate-500 mt-1">0% siswa telah melunasi</p>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl shrink-0">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- GRID UTAMA: REKAP 24 SISWA & LAPORAN TRANSAKSI -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+            <!-- TABEL 1: REKAP KAS 24 SISWA (5 Kolom di Layar Besar) -->
+            <section class="xl:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="p-5 border-b border-slate-100 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-list-check text-blue-600"></i>
+                                Rekap Kas 24 Siswa
+                            </h2>
+                            <p class="text-xs text-slate-500">Daftar lengkap siswa kelas XII TKRO 1</p>
+                        </div>
+                        <button onclick="exportStudentsCSV()" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-download"></i> CSV Siswa
+                        </button>
+                    </div>
+
+                    <!-- Pencarian & Filter Status -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="search-student" oninput="renderStudentsTable()" placeholder="Cari nama siswa..."
+                                   class="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-blue-500 focus:outline-none">
+                        </div>
+                        <select id="filter-student-status" onchange="renderStudentsTable()"
+                                class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-blue-500 focus:outline-none">
+                            <option value="ALL">Semua Status (24)</option>
+                            <option value="LUNAS">Lunas Saja</option>
+                            <option value="BELUM">Belum Lunas Saja</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tabel Siswa Responsif -->
+                <div class="overflow-x-auto max-h-[600px] overflow-y-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-50 sticky top-0 z-10 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+                            <tr>
+                                <th class="py-3 px-3 text-center w-10">No</th>
+                                <th class="py-3 px-3">Nama Siswa</th>
+                                <th class="py-3 px-3 text-right">Iuran Masuk</th>
+                                <th class="py-3 px-3 text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                            <!-- Diisi via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TABEL 2: LAPORAN TRANSAKSI KAS (7 Kolom di Layar Besar) -->
+            <section class="xl:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                <div class="p-5 border-b border-slate-100 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-table-list text-blue-600"></i>
+                                Tabel Laporan Transaksi Kas
+                            </h2>
+                            <p class="text-xs text-slate-500">Siap ekspor atau salin ke Google Spreadsheet</p>
+                        </div>
+
+                        <!-- Tombol Ekspor & Salin ke Spreadsheet -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="copyTableForSpreadsheet()"
+                                    class="text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5"
+                                    title="Salin format tabel untuk langsung ditempel (Ctrl+V) di Google Sheets">
+                                <i class="fa-solid fa-copy"></i> Salin ke Spreadsheet
+                            </button>
+                            <button onclick="exportTransactionsCSV()"
+                                    class="text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-csv"></i> Export CSV
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter Transaksi -->
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <select id="filter-tx-type" onchange="renderTransactionsTable()"
+                                    class="w-full sm:w-48 px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-blue-500 focus:outline-none">
+                                <option value="ALL">Semua Jenis Transaksi</option>
+                                <option value="MASUK">Pemasukan (Masuk)</option>
+                                <option value="KELUAR">Pengeluaran (Keluar)</option>
+                            </select>
+                            <input type="text" id="search-tx" oninput="renderTransactionsTable()" placeholder="Cari transaksi / catatan..."
+                                   class="w-full sm:w-56 px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-blue-500 focus:outline-none">
+                        </div>
+                        <span id="tx-count-label" class="text-xs text-slate-500 font-medium">Menampilkan 0 transaksi</span>
+                    </div>
+                </div>
+
+                <!-- Tabel Transaksi Responsif -->
+                <div class="overflow-x-auto max-h-[600px] overflow-y-auto">
+                    <table id="report-table" class="w-full text-left border-collapse">
+                        <thead class="bg-slate-50 sticky top-0 z-10 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+                            <tr>
+                                <th class="py-3 px-3 text-center w-10">No</th>
+                                <th class="py-3 px-3 whitespace-nowrap">Tanggal</th>
+                                <th class="py-3 px-3">Nama Siswa / Keterangan</th>
+                                <th class="py-3 px-3 text-center">Jenis</th>
+                                <th class="py-3 px-3 text-right whitespace-nowrap">Nominal</th>
+                                <th class="py-3 px-3 text-right whitespace-nowrap">Saldo Akhir</th>
+                                <th class="py-3 px-3">Catatan</th>
+                                <th id="th-admin-action" class="hidden py-3 px-3 text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactions-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                            <!-- Diisi via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
         </div>
 
-        <!-- TAB 1: MANAJEMEN KAS 24 SISWA -->
-        <section id="section-siswa" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-            <!-- Header Tabel & Pencarian -->
-            <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                    <h3 class="text-base sm:text-lg font-bold text-slate-900">Daftar Pembayaran Kas Siswa (XII TKRO 1)</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">
-                        Checklist pembayaran mingguan (Minggu 1 – Minggu 4). 
-                        <span id="hint-mode-siswa" class="text-blue-700 font-medium">Klik kotak minggu (khusus Admin) atau tombol bayar cepat.</span>
+        <!-- PANDUAN INTEGRASI GOOGLE SPREADSHEET -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-brands fa-google-drive text-emerald-600"></i>
+                        Integrasi & Sinkronisasi Google Spreadsheet Kelas XII TKRO 1
+                    </h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Data laporan kas tersimpan secara real-time di cloud dan dapat disinkronkan ke Google Spreadsheet kelas Anda dengan dua cara:
+                        <strong>(1) Cara Cepat:</strong> Klik tombol <em>"Salin ke Spreadsheet"</em> lalu tempel (<kbd class="px-1.5 py-0.5 bg-slate-100 border rounded text-[11px]">Ctrl+V</kbd>) di sheet laporan, atau
+                        <strong>(2) Otomatis Real-Time:</strong> Admin dapat memasang Google Apps Script Webhook pada menu pengaturan admin.
                     </p>
                 </div>
-
-                <!-- Search & Filter -->
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 no-print">
-                    <div class="relative">
-                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" id="search-siswa" oninput="renderStudentsTable()" placeholder="Cari nama siswa..." class="w-full sm:w-64 pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition">
-                    </div>
-                    <select id="filter-status" onchange="renderStudentsTable()" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-slate-700">
-                        <option value="all">Semua Siswa (24)</option>
-                        <option value="lunas4">Lunas 4 Minggu</option>
-                        <option value="belum">Belum Lengkap</option>
-                    </select>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="openWebhookModal()" class="text-xs font-semibold bg-slate-800 hover:bg-slate-900 text-white px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+                        <i class="fa-solid fa-code"></i> Lihat Kode Apps Script
+                    </button>
                 </div>
-            </div>
-
-            <!-- Tabel Responsif -->
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-slate-50/90 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                            <th class="py-3.5 px-4 w-12 text-center">No</th>
-                            <th class="py-3.5 px-4 min-w-[210px]">Nama Lengkap Siswa</th>
-                            <th class="py-3.5 px-2 text-center w-20">Minggu 1</th>
-                            <th class="py-3.5 px-2 text-center w-20">Minggu 2</th>
-                            <th class="py-3.5 px-2 text-center w-20">Minggu 3</th>
-                            <th class="py-3.5 px-2 text-center w-20">Minggu 4</th>
-                            <th class="py-3.5 px-4 text-right min-w-[135px]">Total Masuk</th>
-                            <th class="py-3.5 px-4 text-center min-w-[155px] admin-only-col hidden no-print">Aksi Admin</th>
-                        </tr>
-                    </thead>
-                    <tbody id="students-tbody" class="divide-y divide-slate-100 text-sm">
-                        <!-- Rendered via JavaScript -->
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- Footer Keterangan -->
-            <div class="bg-slate-50 px-5 py-3.5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
-                <div class="flex items-center gap-4">
-                    <span class="flex items-center gap-1.5">
-                        <span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-flex items-center justify-center text-white text-[10px]">✓</span>
-                        Sudah Bayar
-                    </span>
-                    <span class="flex items-center gap-1.5">
-                        <span class="w-3.5 h-3.5 rounded border border-slate-300 bg-white inline-block"></span>
-                        Belum Bayar
-                    </span>
-                </div>
-                <div>
-                    Wali Kelas: <strong class="text-slate-700">Bu Tita</strong> • Kelas XII TKRO 1
-                </div>
-            </div>
-        </section>
-
-        <!-- TAB 2: MUTASI PEMASUKAN & PENGELUARAN -->
-        <section id="section-mutasi" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-            <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h3 class="text-base sm:text-lg font-bold text-slate-900">Riwayat Mutasi Kas Kelas</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">Catatan seluruh pemasukan iuran siswa, pemasukan tambahan, dan pengeluaran kelas secara transparan.</p>
-                </div>
-
-                <!-- Filter Kategori Mutasi -->
-                <div class="flex flex-wrap items-center gap-2 no-print">
-                    <select id="filter-tx-type" onchange="renderTransactionsTable()" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
-                        <option value="all">Semua Mutasi</option>
-                        <option value="pemasukan">Pemasukan Saja (+)</option>
-                        <option value="pengeluaran">Pengeluaran Saja (-)</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-slate-50/90 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                            <th class="py-3.5 px-4 w-32">Tanggal</th>
-                            <th class="py-3.5 px-4 min-w-[220px]">Keterangan Transaksi</th>
-                            <th class="py-3.5 px-4 w-44">Kategori</th>
-                            <th class="py-3.5 px-4 text-right w-40">Nominal</th>
-                            <th class="py-3.5 px-4 text-center w-24 admin-only-col hidden no-print">Hapus</th>
-                        </tr>
-                    </thead>
-                    <tbody id="transactions-tbody" class="divide-y divide-slate-100 text-sm">
-                        <!-- Rendered via JavaScript -->
-                    </tbody>
-                </table>
             </div>
         </section>
 
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 mt-10 py-5 text-center text-xs text-slate-500">
-        <div class="max-w-7xl mx-auto px-4">
-            <p class="font-semibold text-slate-700">Sistem Informasi Kas Kelas Transparan — XII TKRO 1</p>
-            <p class="mt-1">SMK 11 Maret Cikarang Barat • Wali Kelas: Bu Tita</p>
+    <footer class="bg-slate-900 text-slate-400 text-xs py-5 mt-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+            <p>&copy; 2026 Sistem Kas Online <strong>KELAS XII TKRO 1 — SMK 11 MARET CIKARANG BARAT</strong>.</p>
+            <p>Wali Kelas: <span class="text-slate-200 font-medium">Bu Tita</span> • Transparansi Keuangan Kelas</p>
         </div>
     </footer>
 
-    <!-- ========================================== -->
-    <!-- MODAL 1: LOGIN ADMIN                       -->
-    <!-- ========================================== -->
-    <div id="modal-login" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 no-print">
-        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between border-b-2 border-amber-500">
+    <!-- MODAL LOGIN ADMIN -->
+    <div id="login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-fade-in">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <div class="bg-amber-500 text-slate-950 p-1.5 rounded-lg">
-                        <i data-lucide="lock" class="w-4 h-4"></i>
-                    </div>
-                    <h3 class="font-bold text-base">Login Admin / Bendahara</h3>
+                    <i class="fa-solid fa-shield-halved text-blue-400"></i>
+                    <h3 class="font-bold text-base">Login Admin / Bendahara Kelas</h3>
                 </div>
-                <button onclick="closeLoginModal()" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+                <button onclick="closeLoginModal()" class="text-slate-400 hover:text-white transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
+            <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-xs text-blue-800">
+                    <p class="font-semibold mb-0.5"><i class="fa-solid fa-circle-info mr-1"></i>Akses Terbatas</p>
+                    <p>Hanya Admin/Bendahara Kelas XII TKRO 1 yang dapat menambah transaksi atau mengubah status pembayaran.</p>
+                </div>
 
-            <form onsubmit="handleLoginSubmit(event)" class="p-6 space-y-4">
-                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 flex items-start gap-2.5">
-                    <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
-                    <div>
-                        <p class="font-semibold">Akses Khusus Pengurus Kas XII TKRO 1</p>
-                        <p class="mt-0.5 text-amber-800">Default Akun: Username <code class="bg-amber-200/70 px-1.5 py-0.5 rounded font-bold">.....</code> &bull; Password <code class="bg-amber-200/70 px-1.5 py-0.5 rounded font-bold">....</code></p>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Username Admin</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm"></i>
+                        <input type="text" id="login-username" required placeholder="Masukkan username admin"
+                               class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-blue-600 focus:outline-none">
                     </div>
                 </div>
 
-                <div id="login-error" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold px-3.5 py-2.5 rounded-xl">
-                    Username atau Password salah! Silakan periksa kembali.
-                </div>
-
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Username Admin</label>
-                    <input type="text" id="login-username" required autocomplete="username" placeholder="Masukkan username..." class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Password</label>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase mb-1">Password</label>
                     <div class="relative">
-                        <input type="password" id="login-password" required autocomplete="current-password" placeholder="Masukkan password..." class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 pr-10">
-                        <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
-                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        <i class="fa-solid fa-key text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-sm"></i>
+                        <input type="password" id="login-password" required placeholder="Masukkan password"
+                               class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-blue-600 focus:outline-none">
+                        <button type="button" onclick="togglePasswordVisibility()" class="text-slate-400 hover:text-slate-600 absolute right-3.5 top-1/2 -translate-y-1/2">
+                            <i id="eye-icon" class="fa-solid fa-eye text-sm"></i>
                         </button>
                     </div>
                 </div>
 
                 <div class="pt-2 flex items-center justify-end gap-2">
-                    <button type="button" onclick="closeLoginModal()" class="px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition cursor-pointer">Batal</button>
-                    <button type="submit" class="px-5 py-2.5 text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl shadow transition cursor-pointer">Masuk Sebagai Admin</button>
+                    <button type="button" onclick="closeLoginModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow transition">
+                        Masuk sebagai Admin
+                    </button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- MODAL 2: CATAT BAYAR KAS SISWA CUSTOM      -->
-    <!-- ========================================== -->
-    <div id="modal-student-pay" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 no-print">
-        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
-            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between border-b-2 border-emerald-500">
-                <h3 class="font-bold text-base">Catat Setoran Kas Siswa</h3>
-                <button onclick="closeStudentPayModal()" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <form onsubmit="handleStudentPaySubmit(event)" class="p-6 space-y-4">
-                <input type="hidden" id="pay-student-id">
-                <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-xl">
-                    <span class="text-xs text-slate-500">Nama Siswa:</span>
-                    <div id="pay-student-name" class="text-base font-bold text-slate-900 mt-0.5">-</div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Nominal Setoran (Rp)</label>
-                    <input type="number" id="pay-amount" required min="500" step="500" class="w-full px-3.5 py-2.5 text-sm font-bold border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    <div class="flex gap-2 mt-2">
-                        <button type="button" onclick="setQuickPayAmount(5000)" class="text-xs bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg font-medium cursor-pointer">Rp 5.000</button>
-                        <button type="button" onclick="setQuickPayAmount(10000)" class="text-xs bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg font-medium cursor-pointer">Rp 10.000</button>
-                        <button type="button" onclick="setQuickPayAmount(20000)" class="text-xs bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg font-medium cursor-pointer">Rp 20.000</button>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Keterangan / Minggu ke-</label>
-                    <input type="text" id="pay-note" required placeholder="Contoh: Bayar Kas Minggu 1 & 2" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Tanggal Bayar</label>
-                    <input type="date" id="pay-date" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                </div>
-
-                <div class="pt-2 flex justify-end gap-2">
-                    <button type="button" onclick="closeStudentPayModal()" class="px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">Batal</button>
-                    <button type="submit" class="px-5 py-2.5 text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl shadow cursor-pointer">Simpan Pembayaran</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- MODAL 3: TAMBAH PENGELUARAN / PEMASUKAN    -->
-    <!-- ========================================== -->
-    <div id="modal-transaction" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 no-print">
-        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
-            <div id="tx-modal-header" class="bg-rose-600 text-white px-6 py-4 flex items-center justify-between">
-                <h3 id="tx-modal-title" class="font-bold text-base">Catat Pengeluaran Kas</h3>
-                <button onclick="closeTransactionModal()" class="text-white/80 hover:text-white p-1 rounded-lg cursor-pointer">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <form onsubmit="handleTransactionSubmit(event)" class="p-6 space-y-4">
-                <input type="hidden" id="tx-type" value="pengeluaran">
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Keterangan Transaksi</label>
-                    <input type="text" id="tx-desc" required placeholder="Contoh: Beli spidol papan tulis & penghapus" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Nominal (Rp)</label>
-                    <input type="number" id="tx-amount" required min="500" step="500" placeholder="Contoh: 15000" class="w-full px-3.5 py-2.5 text-sm font-bold border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Tanggal</label>
-                    <input type="date" id="tx-date" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
-                </div>
-
-                <div class="pt-2 flex justify-end gap-2">
-                    <button type="button" onclick="closeTransactionModal()" class="px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">Batal</button>
-                    <button type="submit" id="tx-submit-btn" class="px-5 py-2.5 text-sm font-bold bg-rose-600 hover:bg-rose-500 text-white rounded-xl shadow cursor-pointer">Simpan Mutasi</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- MODAL 4: PENGATURAN TARIF KAS MINGGUAN     -->
-    <!-- ========================================== -->
-    <div id="modal-tarif" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 no-print">
-        <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 overflow-hidden">
-            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
-                <h3 class="font-bold text-base">Atur Nominal Kas Mingguan</h3>
-                <button onclick="closeNominalSettingModal()" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <form onsubmit="handleTarifSubmit(event)" class="p-6 space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Tarif Kas Per Minggu (Rp)</label>
-                    <input type="number" id="input-tarif-mingguan" required min="1000" step="500" value="5000" class="w-full px-3.5 py-2.5 text-sm font-bold border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
-                    <p class="text-xs text-slate-500 mt-1.5">Nominal ini otomatis digunakan saat mencentang kotak Minggu 1–4 siswa.</p>
-                </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeNominalSettingModal()" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">Batal</button>
-                    <button type="submit" class="px-5 py-2 text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl shadow cursor-pointer">Simpan Tarif</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- MODAL 5: KONFIRMASI HAPUS TRANSAKSI        -->
-    <!-- ========================================== -->
-    <div id="modal-confirm-delete" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 no-print">
+    <!-- MODAL KONFIRMASI HAPUS TRANSAKSI (Pengganti confirm()) -->
+    <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 p-6 space-y-4">
             <div class="flex items-center gap-3 text-rose-600">
-                <div class="bg-rose-100 p-2.5 rounded-xl">
-                    <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
                 </div>
-                <h3 class="font-bold text-base text-slate-900">Hapus Riwayat Transaksi?</h3>
+                <h3 class="font-bold text-base text-slate-900">Hapus Transaksi Ini?</h3>
             </div>
-            <p id="confirm-delete-text" class="text-sm text-slate-600">Transaksi yang dihapus akan langsung memperbarui saldo kas kelas.</p>
-            <input type="hidden" id="delete-tx-id">
-            <div class="flex justify-end gap-2 pt-2">
-                <button onclick="closeConfirmDeleteModal()" class="px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">Batal</button>
-                <button onclick="confirmDeleteTransaction()" class="px-4 py-2 text-sm font-bold bg-rose-600 hover:bg-rose-500 text-white rounded-xl shadow cursor-pointer">Ya, Hapus</button>
+            <p class="text-xs sm:text-sm text-slate-600">
+                Transaksi yang dihapus akan mengurangi/menyesuaikan saldo kas dan total iuran siswa secara otomatis. Tindakan ini tidak dapat dibatalkan.
+            </p>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button onclick="closeDeleteModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100">
+                    Batal
+                </button>
+                <button id="btn-confirm-delete" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow">
+                    Ya, Hapus Transaksi
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- JAVASCRIPT & FIREBASE REALTIME INTEGRATION -->
-    <!-- ========================================== -->
+    <!-- MODAL PENGATURAN WEBHOOK GOOGLE APPS SCRIPT -->
+    <div id="webhook-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-table text-emerald-400"></i>
+                    <h3 class="font-bold text-base">Sinkronisasi Otomatis Google Spreadsheet</h3>
+                </div>
+                <button onclick="closeWebhookModal()" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-700">
+                <p>
+                    Agar setiap transaksi baru otomatis tertulis ke file <strong>Google Spreadsheet</strong> Anda, tempel kode Google Apps Script berikut ke menu <strong>Ekstensi &gt; Apps Script</strong> di Google Spreadsheet Anda, lalu deploy sebagai <em>Web App</em> (Akses: <em>Siapa saja / Anyone</em>).
+                </p>
+
+                <!-- Form URL Webhook (Hanya bisa disimpan jika Admin Login) -->
+                <div id="webhook-admin-form" class="bg-blue-50 border border-blue-200 rounded-xl p-4 space-y-2">
+                    <label class="block text-xs font-bold text-blue-900 uppercase">URL Web App Google Apps Script (Admin)</label>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="url" id="webhook-url-input" placeholder="https://script.google.com/macros/s/.../exec"
+                               class="flex-1 rounded-xl border border-blue-300 bg-white px-3 py-2 text-xs focus:outline-none focus:border-blue-600">
+                        <button onclick="saveWebhookUrl()" id="btn-save-webhook"
+                                class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs px-4 py-2 rounded-xl transition shrink-0">
+                            Simpan URL
+                        </button>
+                    </div>
+                    <p id="webhook-role-hint" class="text-[11px] text-blue-700">Login sebagai Admin untuk menyimpan URL Webhook ke database kelas.</p>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-bold text-slate-700 uppercase">Kode Google Apps Script (Salin & Tempel):</span>
+                        <button onclick="copyAppsScriptCode()" class="text-xs text-blue-600 hover:underline font-semibold">
+                            <i class="fa-solid fa-copy mr-1"></i>Salin Kode
+                        </button>
+                    </div>
+                    <pre id="apps-script-code" class="bg-slate-900 text-emerald-300 p-3.5 rounded-xl text-[11px] overflow-x-auto font-mono leading-relaxed">function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("Laporan_Kas") || ss.insertSheet("Laporan_Kas");
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["No", "Tanggal", "Nama Siswa / Keterangan", "Jenis", "Nominal (Rp)", "Saldo Akhir (Rp)", "Catatan"]);
+  }
+  var data = JSON.parse(e.postData.contents);
+  var rowNum = sheet.getLastRow();
+  sheet.appendRow([rowNum, data.tanggal, data.nama, data.jenis, data.nominal, data.saldoAkhir, data.catatan]);
+  return ContentService.createTextOutput(JSON.stringify({status: "success"})).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex justify-end shrink-0">
+                <button onclick="closeWebhookModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-white hover:bg-slate-900">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FIREBASE & LOGIKA APLIKASI -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            setDoc,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            getDocs,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Daftar Lengkap 24 Siswa Kelas XII TKRO 1 SMK 11 Maret Cikarang Barat
-        const INITIAL_STUDENTS = [
-            { no: 1, name: "Afgan Maulani" },
-            { no: 2, name: "Ahmad Baihaqi Usman" },
-            { no: 3, name: "Andika Yogantara" },
-            { no: 4, name: "Azis Suryana" },
-            { no: 5, name: "Efan Pratama Putra" },
-            { no: 6, name: "Faisal Mubarok" },
-            { no: 7, name: "Habib Rizky" },
-            { no: 8, name: "Haidar Rama Saputra" },
-            { no: 9, name: "Husein Obama" },
-            { no: 10, name: "Iqbal Ramadhan" },
-            { no: 11, name: "Irfan Maulana" },
-            { no: 12, name: "Muhamad Galih" },
-            { no: 13, name: "Muhammad Fabian Hardiansyah" },
-            { no: 14, name: "Muhammad Fikar Hartono" },
-            { no: 15, name: "Muhammad Nur Adli Suherman" },
-            { no: 16, name: "Muhammad Ramdhanil" },
-            { no: 17, name: "Okta Ade putra" },
-            { no: 18, name: "Rayhan Dwi Prananda" },
-            { no: 19, name: "Reza Pratama" },
-            { no: 20, name: "Rizky Fadlika" },
-            { no: 21, name: "Saebudi" },
-            { no: 22, name: "Syahriza Rizkilah Putra" },
-            { no: 23, name: "Tegar Fadhilah" },
-            { no: 24, name: "Revand Parulian Bakkara" }
+        // ==========================================
+        // 1. KONFIGURASI DATA KELAS & AKUN ADMIN
+        // ==========================================
+        const ADMIN_CREDENTIALS = {
+            username: "admin_tkro1",
+            password: "tkro1_2026"
+        };
+
+        // Daftar tepat 24 siswa KELAS XII TKRO 1 - SMK 11 MARET CIKARANG BARAT
+        const STUDENT_NAMES = [
+            "Afgan Maulani",
+            "Ahmad Baihaqi Usman",
+            "Andika Yogantara",
+            "Azis Suryana",
+            "Efan Pratama Putra",
+            "Faisal Mubarok",
+            "Habib Rizky",
+            "Haidar Rama Saputra",
+            "Husein Obama",
+            "Iqbal Ramadhan",
+            "Irfan Maulana",
+            "Muhamad Galih",
+            "Muhammad Fabian Hardiansyah",
+            "Muhammad Fikar Hartono",
+            "Muhammad Nur Adli Suherman",
+            "Muhammad Ramdhanil",
+            "Okta Ade putra",
+            "Rayhan Dwi Prananda",
+            "Reza Pratama",
+            "Rizky Fadlika",
+            "Saebudi",
+            "Syahriza Rizkilah Putra",
+            "Tegar Fadhilah",
+            "Revand Parulian Bakkara"
         ];
 
-        // Kredensial Admin Default
-        const ADMIN_USER = "admin_tkro1";
-        const ADMIN_PASS = "tkro1hebat";
-
         // State Aplikasi
-        let isAdmin = sessionStorage.getItem("tkro1_admin_logged_in") === "true";
-        let studentsData = [];
-        let transactionsData = [];
-        let weeklyTariff = 5000;
-        let currentTab = "siswa";
+        let isAdmin = false;
         let db = null;
         let auth = null;
         let currentUser = null;
+        let transactionsData = []; // Array transaksi dari Firestore
+        let manualPaidStatus = {}; // Status Lunas manual per nama siswa { "Afgan Maulani": true }
+        let webhookUrl = "";
+        let pendingDeleteId = null;
 
-        // Konfigurasi Firebase dari Environment
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'kas-xii-tkro1-smk11maret';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
 
-        // Format Rupiah
-        function formatRupiah(angka) {
-            return new Intl.NumberFormat('id-ID', {
-                style: 'currency',
-                currency: 'IDR',
-                minimumFractionDigits: 0
-            }).format(angka || 0);
-        }
-
-        // Format Tanggal Indonesia
-        function formatDateIndo(dateStr) {
-            if (!dateStr) return "-";
+        // ==========================================
+        // 2. INISIALISASI FIREBASE & AUTH (RULE 1, 2, 3)
+        // ==========================================
+        async function initFirebaseApp() {
             try {
-                const parts = dateStr.split('-');
-                if (parts.length === 3) {
-                    const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-                    return `${parts[2]} ${months[parseInt(parts[1], 10) - 1]} ${parts[0]}`;
+                const firebaseConfig = typeof __firebase_config !== 'undefined'
+                    ? JSON.parse(__firebase_config)
+                    : null;
+
+                if (!firebaseConfig) {
+                    throw new Error("Konfigurasi Firebase tidak ditemukan.");
                 }
-                return dateStr;
-            } catch (e) {
-                return dateStr;
-            }
-        }
 
-        // Toast Notification Helper
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const colors = type === 'error'
-                ? 'bg-rose-600 text-white'
-                : type === 'info'
-                ? 'bg-slate-800 text-white'
-                : 'bg-emerald-600 text-white';
-
-            toast.className = `${colors} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2.5 pointer-events-auto transition-all duration-300 transform translate-y-2 opacity-0`;
-            toast.innerHTML = `<span>${message}</span>`;
-            container.appendChild(toast);
-
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
-
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 3200);
-        }
-
-        // Inisialisasi Firebase & Auth
-        async function initFirebase() {
-            if (!firebaseConfig) {
-                // Fallback mode jika firebaseConfig tidak tersedia di environment lokal
-                document.getElementById('loading-banner').innerHTML = `
-                    <i data-lucide="alert-circle" class="w-5 h-5 text-amber-600"></i>
-                    <span>Berjalan dalam mode lokal (Offline Preview).</span>
-                `;
-                lucide.createIcons();
-                studentsData = INITIAL_STUDENTS.map(s => ({
-                    id: `siswa_${String(s.no).padStart(2, '0')}`,
-                    no: s.no,
-                    name: s.name,
-                    w1: false,
-                    w2: false,
-                    w3: false,
-                    w4: false,
-                    totalPaid: 0
-                }));
-                renderAll();
-                return;
-            }
-
-            try {
                 const app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
                 db = getFirestore(app);
 
-                // RULE 3: Autentikasi terlebih dahulu sebelum query Firestore
+                // RULE 3: Auth sebelum query Firestore
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                    currentUser = cred.user;
+                    await signInWithCustomToken(auth, __initial_auth_token);
                 } else {
-                    const cred = await signInAnonymously(auth);
-                    currentUser = cred.user;
+                    await signInAnonymously(auth);
                 }
 
-                await seedInitialStudentsIfEmpty();
-                setupRealtimeListeners();
+                currentUser = auth.currentUser;
+                updateSyncBadge(true, "Terhubung Cloud (Real-Time)");
+
+                // Seed data awal jika database masih kosong
+                await seedInitialDataIfNeeded();
+
+                // Mulai mendengarkan perubahan data real-time
+                listenToPublicData();
+
             } catch (error) {
-                console.error("Firebase Init Error:", error);
-                document.getElementById('loading-banner').className = "bg-rose-50 border border-rose-200 text-rose-800 px-4 py-3 rounded-xl flex items-center gap-3 text-sm";
-                document.getElementById('loading-banner').innerHTML = `<span>Gagal terhubung ke server: ${error.message}</span>`;
+                console.error("Kesalahan inisialisasi Firebase:", error);
+                updateSyncBadge(false, "Mode Offline Lokal");
+                loadFallbackLocalData();
             }
         }
 
-        // Inisialisasi otomatis ke-24 siswa jika database masih kosong
-        async function seedInitialStudentsIfEmpty() {
-            if (!currentUser || !db) return;
-            // RULE 1: Strict Path /artifacts/{appId}/public/data/{collectionName}
-            const studentsCol = collection(db, 'artifacts', appId, 'public', 'data', 'tkro1_students');
-            const snap = await getDocs(studentsCol);
-
-            if (snap.empty) {
-                const batch = writeBatch(db);
-                INITIAL_STUDENTS.forEach(s => {
-                    const docId = `siswa_${String(s.no).padStart(2, '0')}`;
-                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'tkro1_students', docId);
-                    batch.set(docRef, {
-                        no: s.no,
-                        name: s.name,
-                        w1: false,
-                        w2: false,
-                        w3: false,
-                        w4: false,
-                        totalPaid: 0
-                    });
-                });
-
-                // Set pengaturan default tarif
-                const configRef = doc(db, 'artifacts', appId, 'public', 'data', 'tkro1_config', 'settings');
-                batch.set(configRef, { weeklyTariff: 5000 });
-
-                await batch.commit();
+        function updateSyncBadge(connected, text) {
+            const el = document.getElementById("sync-status");
+            if (!el) return;
+            if (connected) {
+                el.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i>${text}`;
+                el.className = "text-xs text-emerald-300";
+            } else {
+                el.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-400 mr-1"></i>${text}`;
+                el.className = "text-xs text-amber-300";
             }
         }
 
-        // Real-time Listeners (RULE 2: Simple collection queries, sort di JS)
-        function setupRealtimeListeners() {
+        // ==========================================
+        // 3. DATA AWAL (SEED DATA) AGAR TABEL RAPI
+        // ==========================================
+        async function seedInitialDataIfNeeded() {
             if (!currentUser || !db) return;
+            try {
+                const metaRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'class_meta');
+                const txColRef = collection(db, 'artifacts', appId, 'public', 'data', 'transactions');
+                const existingTx = await getDocs(txColRef);
 
-            // 1. Listen Pengaturan Tarif
-            const configRef = doc(db, 'artifacts', appId, 'public', 'data', 'tkro1_config', 'settings');
-            onSnapshot(configRef, (docSnap) => {
-                if (docSnap.exists() && docSnap.data().weeklyTariff) {
-                    weeklyTariff = Number(docSnap.data().weeklyTariff);
-                    document.getElementById('label-tarif-btn').textContent = formatRupiah(weeklyTariff);
-                    document.getElementById('stat-tarif-text').textContent = formatRupiah(weeklyTariff);
-                    document.getElementById('input-tarif-mingguan').value = weeklyTariff;
+                if (existingTx.empty) {
+                    const sampleTransactions = [
+                        {
+                            date: "2026-12-01",
+                            name: "Afgan Maulani",
+                            type: "MASUK",
+                            amount: 20000,
+                            note: "Kas Bulan Desember (Lunas)",
+                            createdAt: 1796083200001
+                        },
+                        {
+                            date: "2026-12-01",
+                            name: "Ahmad Baihaqi Usman",
+                            type: "MASUK",
+                            amount: 20000,
+                            note: "Kas Bulan Desember (Lunas)",
+                            createdAt: 1796083200002
+                        },
+                        {
+                            date: "2026-12-02",
+                            name: "Andika Yogantara",
+                            type: "MASUK",
+                            amount: 20000,
+                            note: "Kas Bulan Desember (Lunas)",
+                            createdAt: 1796169600003
+                        },
+                        {
+                            date: "2026-12-03",
+                            name: "Efan Pratama Putra",
+                            type: "MASUK",
+                            amount: 20000,
+                            note: "Kas Bulan Desember (Lunas)",
+                            createdAt: 1796256000004
+                        },
+                        {
+                            date: "2026-12-04",
+                            name: "Haidar Rama Saputra",
+                            type: "MASUK",
+                            amount: 20000,
+                            note: "Kas Bulan Desember (Lunas)",
+                            createdAt: 1796342400005
+                        },
+                        {
+                            date: "2026-12-05",
+                            name: "Beli Spidol Boardmarker & Penghapus Papan",
+                            type: "KELUAR",
+                            amount: 25000,
+                            note: "Keperluan kelas XII TKRO 1",
+                            createdAt: 1796428800006
+                        },
+                        {
+                            date: "2026-12-07",
+                            name: "Muhammad Fabian Hardiansyah",
+                            type: "MASUK",
+                            amount: 20000,
+                            note: "Kas Bulan Desember (Lunas)",
+                            createdAt: 1796601600007
+                        },
+                        {
+                            date: "2026-12-08",
+                            name: "Revand Parulian Bakkara",
+                            type: "MASUK",
+                            amount: 20000,
+                            note: "Kas Bulan Desember (Lunas)",
+                            createdAt: 1796688000008
+                        }
+                    ];
+
+                    for (const item of sampleTransactions) {
+                        await addDoc(txColRef, item);
+                    }
+
+                    // Set status lunas awal untuk siswa yang sudah bayar 20.000
+                    const initialPaidMap = {
+                        "Afgan Maulani": true,
+                        "Ahmad Baihaqi Usman": true,
+                        "Andika Yogantara": true,
+                        "Efan Pratama Putra": true,
+                        "Haidar Rama Saputra": true,
+                        "Muhammad Fabian Hardiansyah": true,
+                        "Revand Parulian Bakkara": true
+                    };
+
+                    await setDoc(metaRef, {
+                        paidStatus: initialPaidMap,
+                        webhookUrl: ""
+                    }, { merge: true });
                 }
-            }, (err) => console.error("Config snapshot error:", err));
+            } catch (err) {
+                console.error("Gagal membuat data awal:", err);
+            }
+        }
 
-            // 2. Listen Data 24 Siswa
-            const studentsCol = collection(db, 'artifacts', appId, 'public', 'data', 'tkro1_students');
-            onSnapshot(studentsCol, (snapshot) => {
+        // Listener Real-Time Firestore (RULE 1 & RULE 2: Simple collection query tanpa orderBy/where kompleks)
+        function listenToPublicData() {
+            if (!currentUser || !db) return;
+
+            const txColRef = collection(db, 'artifacts', appId, 'public', 'data', 'transactions');
+            onSnapshot(txColRef, (snapshot) => {
                 const list = [];
-                snapshot.forEach(d => {
-                    list.push({ id: d.id, ...d.data() });
+                snapshot.forEach((docSnap) => {
+                    list.push({ id: docSnap.id, ...docSnap.data() });
                 });
-                // Urutkan berdasarkan nomor absen 1-24
-                list.sort((a, b) => (a.no || 0) - (b.no || 0));
-                studentsData = list;
-
-                document.getElementById('loading-banner').classList.add('hidden');
-                renderAll();
-            }, (err) => {
-                console.error("Students snapshot error:", err);
-                showToast("Gagal memuat data siswa secara real-time.", "error");
-            });
-
-            // 3. Listen Mutasi Pemasukan & Pengeluaran
-            const txCol = collection(db, 'artifacts', appId, 'public', 'data', 'tkro1_transactions');
-            onSnapshot(txCol, (snapshot) => {
-                const list = [];
-                snapshot.forEach(d => {
-                    list.push({ id: d.id, ...d.data() });
-                });
-                // Urutkan dari transaksi terbaru
+                // Urutkan kronologis di memori JavaScript
                 list.sort((a, b) => {
-                    const dateCompare = (b.date || "").localeCompare(a.date || "");
-                    if (dateCompare !== 0) return dateCompare;
-                    return (b.createdAt || 0) - (a.createdAt || 0);
+                    if (a.date !== b.date) return a.date.localeCompare(b.date);
+                    return (a.createdAt || 0) - (b.createdAt || 0);
                 });
                 transactionsData = list;
-                renderAll();
-            }, (err) => {
-                console.error("Transactions snapshot error:", err);
+                refreshAllUI();
+            }, (error) => {
+                console.error("Error membaca transaksi:", error);
+                showToast("Gagal memuat data transaksi real-time.", "error");
             });
-        }
 
-        // Render Keseluruhan UI
-        function renderAll() {
-            updateAdminUI();
-            updateDashboardStats();
-            renderStudentsTable();
-            renderTransactionsTable();
-            lucide.createIcons();
-        }
-
-        // Update Tampilan Mode Pengunjung vs Mode Admin
-        function updateAdminUI() {
-            const modeBadge = document.getElementById('mode-badge');
-            const modeDot = document.getElementById('mode-dot');
-            const modeText = document.getElementById('mode-text');
-            const btnLogin = document.getElementById('btn-open-login');
-            const btnLogout = document.getElementById('btn-logout');
-            const adminToolbar = document.getElementById('admin-toolbar');
-            const adminCols = document.querySelectorAll('.admin-only-col');
-
-            if (isAdmin) {
-                modeBadge.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/50";
-                modeDot.className = "w-2 h-2 rounded-full bg-amber-400 animate-ping";
-                modeText.textContent = "Mode Admin (Akses Penuh)";
-                btnLogin.classList.add('hidden');
-                btnLogout.classList.remove('hidden');
-                adminToolbar.classList.remove('hidden');
-                adminCols.forEach(el => el.classList.remove('hidden'));
-            } else {
-                modeBadge.className = "flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800/90 text-slate-300 border border-slate-700";
-                modeDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
-                modeText.textContent = "Mode Pengunjung (Lihat Saja)";
-                btnLogin.classList.remove('hidden');
-                btnLogout.classList.add('hidden');
-                adminToolbar.classList.add('hidden');
-                adminCols.forEach(el => el.classList.add('hidden'));
-            }
-        }
-
-        // Hitung & Update Kartu Statistik Keuangan
-        function updateDashboardStats() {
-            let totalPemasukan = 0;
-            let totalPengeluaran = 0;
-
-            transactionsData.forEach(tx => {
-                const amt = Number(tx.amount) || 0;
-                if (tx.type === 'pemasukan') {
-                    totalPemasukan += amt;
-                } else if (tx.type === 'pengeluaran') {
-                    totalPengeluaran += amt;
+            const metaRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'class_meta');
+            onSnapshot(metaRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    manualPaidStatus = data.paidStatus || {};
+                    webhookUrl = data.webhookUrl || "";
+                    const urlInput = document.getElementById("webhook-url-input");
+                    if (urlInput) urlInput.value = webhookUrl;
                 }
+                refreshAllUI();
+            }, (error) => {
+                console.error("Error membaca metadata kelas:", error);
             });
-
-            const saldoBersih = totalPemasukan - totalPengeluaran;
-
-            document.getElementById('stat-saldo').textContent = formatRupiah(saldoBersih);
-            document.getElementById('stat-pemasukan').textContent = formatRupiah(totalPemasukan);
-            document.getElementById('stat-pengeluaran').textContent = formatRupiah(totalPengeluaran);
-            document.getElementById('badge-tx-count').textContent = transactionsData.length;
         }
 
-        // Render Tabel 24 Siswa
-        function renderStudentsTable() {
-            const tbody = document.getElementById('students-tbody');
-            const searchQuery = document.getElementById('search-siswa').value.toLowerCase().trim();
-            const statusFilter = document.getElementById('filter-status').value;
+        function loadFallbackLocalData() {
+            transactionsData = [
+                { id: "1", date: "2026-12-01", name: "Afgan Maulani", type: "MASUK", amount: 20000, note: "Kas Desember" },
+                { id: "2", date: "2026-12-02", name: "Ahmad Baihaqi Usman", type: "MASUK", amount: 20000, note: "Kas Desember" },
+                { id: "3", date: "2026-12-05", name: "Beli Spidol & Penghapus", type: "KELUAR", amount: 15000, note: "Keperluan kelas" }
+            ];
+            manualPaidStatus = {
+                "Afgan Maulani": true,
+                "Ahmad Baihaqi Usman": true
+            };
+            refreshAllUI();
+        }
 
-            const filtered = studentsData.filter(s => {
-                const matchName = s.name.toLowerCase().includes(searchQuery);
-                const lunasCount = (s.w1 ? 1 : 0) + (s.w2 ? 1 : 0) + (s.w3 ? 1 : 0) + (s.w4 ? 1 : 0);
-                if (statusFilter === 'lunas4') return matchName && lunasCount === 4;
-                if (statusFilter === 'belum') return matchName && lunasCount < 4;
-                return matchName;
+        // ==========================================
+        // 4. PERHITUNGAN KEUANGAN & RENDER UI
+        // ==========================================
+        function formatRupiah(num) {
+            return "Rp " + Number(num || 0).toLocaleString("id-ID");
+        }
+
+        function formatDateIndo(dateStr) {
+            if (!dateStr) return "-";
+            const parts = dateStr.split("-");
+            if (parts.length !== 3) return dateStr;
+            const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+            const mIdx = parseInt(parts[1], 10) - 1;
+            return `${parts[2]} ${months[mIdx] || parts[1]} ${parts[0]}`;
+        }
+
+        function refreshAllUI() {
+            renderKPIAndTransactions();
+            renderStudentsTable();
+        }
+
+        function renderKPIAndTransactions() {
+            let totalIncome = 0;
+            let totalExpense = 0;
+            let runningBalance = 0;
+
+            // Hitung saldo berjalan kronologis untuk setiap transaksi
+            const computedTx = transactionsData.map((tx, idx) => {
+                const amt = Number(tx.amount) || 0;
+                if (tx.type === "MASUK") {
+                    totalIncome += amt;
+                    runningBalance += amt;
+                } else {
+                    totalExpense += amt;
+                    runningBalance -= amt;
+                }
+                return {
+                    ...tx,
+                    no: idx + 1,
+                    runningBalance
+                };
             });
 
-            if (filtered.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="8" class="py-10 text-center text-slate-400 text-sm">
-                            Nama siswa tidak ditemukan.
-                        </td>
-                    </tr>
-                `;
-                return;
+            // Update KPI Cards
+            document.getElementById("kpi-balance").textContent = formatRupiah(runningBalance);
+            document.getElementById("kpi-income").textContent = formatRupiah(totalIncome);
+            document.getElementById("kpi-expense").textContent = formatRupiah(totalExpense);
+
+            // Hitung siswa lunas
+            let paidCount = 0;
+            STUDENT_NAMES.forEach(name => {
+                if (manualPaidStatus[name]) paidCount++;
+            });
+            document.getElementById("kpi-paid-count").textContent = `${paidCount} / 24`;
+            const pct = Math.round((paidCount / 24) * 100);
+            document.getElementById("kpi-paid-percent").textContent = `${pct}% siswa berstatus Lunas`;
+
+            // Filter tabel transaksi
+            const filterType = document.getElementById("filter-tx-type").value;
+            const searchQuery = document.getElementById("search-tx").value.toLowerCase().trim();
+
+            const filtered = computedTx.filter(tx => {
+                const matchType = filterType === "ALL" || tx.type === filterType;
+                const matchQuery = !searchQuery ||
+                    (tx.name && tx.name.toLowerCase().includes(searchQuery)) ||
+                    (tx.note && tx.note.toLowerCase().includes(searchQuery)) ||
+                    (tx.date && tx.date.includes(searchQuery));
+                return matchType && matchQuery;
+            });
+
+            document.getElementById("tx-count-label").textContent = `Menampilkan ${filtered.length} dari ${computedTx.length} transaksi`;
+
+            const tbody = document.getElementById("transactions-tbody");
+            const thAction = document.getElementById("th-admin-action");
+            if (isAdmin) {
+                thAction.classList.remove("hidden");
+            } else {
+                thAction.classList.add("hidden");
             }
 
-            tbody.innerHTML = filtered.map(s => {
-                const renderWeekBox = (weekKey, isChecked) => {
-                    if (isAdmin) {
-                        return `
-                            <button onclick="toggleStudentWeek('${s.id}', '${weekKey}')" title="Klik untuk ubah status pembayaran"
-                                class="w-8 h-8 rounded-lg inline-flex items-center justify-center transition cursor-pointer ${
-                                    isChecked
-                                    ? 'bg-emerald-500 hover:bg-emerald-600 text-white shadow-sm'
-                                    : 'bg-slate-100 hover:bg-amber-100 border border-slate-300 text-transparent hover:text-amber-600'
-                                }">
-                                <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
-                            </button>
-                        `;
-                    } else {
-                        return `
-                            <span class="w-7 h-7 rounded-lg inline-flex items-center justify-center ${
-                                isChecked
-                                ? 'bg-emerald-100 text-emerald-700 border border-emerald-300'
-                                : 'bg-slate-100 border border-slate-200 text-slate-300'
-                            }">
-                                ${isChecked ? '<i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>' : '<i data-lucide="minus" class="w-3 h-3"></i>'}
-                            </span>
-                        `;
-                    }
-                };
-
-                const lunasSemua = s.w1 && s.w2 && s.w3 && s.w4;
-
-                return `
-                    <tr class="hover:bg-slate-50/80 transition">
-                        <td class="py-3 px-4 text-center font-semibold text-slate-500">${s.no}</td>
-                        <td class="py-3 px-4">
-                            <div class="font-semibold text-slate-900 flex items-center gap-2">
-                                <span>${s.name}</span>
-                                ${lunasSemua ? '<span class="px-1.5 py-0.5 text-[10px] font-bold bg-emerald-100 text-emerald-700 rounded">LUNAS 4M</span>' : ''}
-                            </div>
-                        </td>
-                        <td class="py-3 px-2 text-center">${renderWeekBox('w1', s.w1)}</td>
-                        <td class="py-3 px-2 text-center">${renderWeekBox('w2', s.w2)}</td>
-                        <td class="py-3 px-2 text-center">${renderWeekBox('w3', s.w3)}</td>
-                        <td class="py-3 px-2 text-center">${renderWeekBox('w4', s.w4)}</td>
-                        <td class="py-3 px-4 text-right font-bold ${s.totalPaid > 0 ? 'text-emerald-600' : 'text-slate-400'}">
-                            ${formatRupiah(s.totalPaid)}
-                        </td>
-                        <td class="py-3 px-4 text-center admin-only-col ${isAdmin ? '' : 'hidden'} no-print">
-                            <button onclick="openStudentPayModal('${s.id}')" class="inline-flex items-center gap-1 bg-blue-900 hover:bg-blue-800 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-sm transition cursor-pointer">
-                                <i data-lucide="plus" class="w-3.5 h-3.5 text-amber-400"></i>
-                                <span>Bayar Kas</span>
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-
-            lucide.createIcons();
-        }
-
-        // Render Tabel Mutasi Pemasukan & Pengeluaran
-        function renderTransactionsTable() {
-            const tbody = document.getElementById('transactions-tbody');
-            const filterType = document.getElementById('filter-tx-type').value;
-
-            const filtered = transactionsData.filter(tx => {
-                if (filterType === 'all') return true;
-                return tx.type === filterType;
-            });
-
             if (filtered.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="5" class="py-12 text-center text-slate-400 text-sm">
-                            Belum ada catatan transaksi pemasukan atau pengeluaran.
+                        <td colspan="${isAdmin ? 8 : 7}" class="py-10 text-center text-slate-400 text-xs sm:text-sm">
+                            <i class="fa-regular fa-folder-open text-2xl mb-2 block"></i>
+                            Belum ada data transaksi yang sesuai filter.
                         </td>
                     </tr>
                 `;
@@ -909,382 +869,562 @@
             }
 
             tbody.innerHTML = filtered.map(tx => {
-                const isIncome = tx.type === 'pemasukan';
-                const badgeClass = isIncome
-                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                    : 'bg-rose-50 text-rose-700 border-rose-200';
-                const amountClass = isIncome ? 'text-emerald-600' : 'text-rose-600';
-                const prefix = isIncome ? '+' : '-';
+                const isMasuk = tx.type === "MASUK";
+                const badgeHtml = isMasuk
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"><i class="fa-solid fa-arrow-down text-[9px]"></i> Masuk</span>`
+                    : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200"><i class="fa-solid fa-arrow-up text-[9px]"></i> Keluar</span>`;
+
+                const nominalClass = isMasuk ? "text-emerald-600 font-semibold" : "text-rose-600 font-semibold";
+                const nominalPrefix = isMasuk ? "+ " : "- ";
+
+                const adminActionCell = isAdmin ? `
+                    <td class="py-3 px-3 text-center">
+                        <button onclick="requestDeleteTransaction('${tx.id}')" title="Hapus Transaksi"
+                                class="text-rose-500 hover:text-rose-700 hover:bg-rose-50 p-1.5 rounded-lg transition">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </td>
+                ` : "";
 
                 return `
-                    <tr class="hover:bg-slate-50/80 transition">
-                        <td class="py-3.5 px-4 text-xs font-medium text-slate-600 whitespace-nowrap">${formatDateIndo(tx.date)}</td>
-                        <td class="py-3.5 px-4 font-medium text-slate-900">${tx.description}</td>
-                        <td class="py-3.5 px-4">
-                            <span class="px-2.5 py-1 text-xs font-semibold rounded-full border ${badgeClass}">
-                                ${tx.category || (isIncome ? 'Pemasukan' : 'Pengeluaran')}
-                            </span>
+                    <tr class="hover:bg-slate-50/90 transition">
+                        <td class="py-3 px-3 text-center text-slate-500 font-medium">${tx.no}</td>
+                        <td class="py-3 px-3 whitespace-nowrap text-slate-600 text-xs">${formatDateIndo(tx.date)}</td>
+                        <td class="py-3 px-3 font-medium text-slate-900">${escapeHtml(tx.name)}</td>
+                        <td class="py-3 px-3 text-center">${badgeHtml}</td>
+                        <td class="py-3 px-3 text-right whitespace-nowrap ${nominalClass}">${nominalPrefix}${formatRupiah(tx.amount)}</td>
+                        <td class="py-3 px-3 text-right whitespace-nowrap font-bold text-slate-800">${formatRupiah(tx.runningBalance)}</td>
+                        <td class="py-3 px-3 text-slate-500 text-xs">${escapeHtml(tx.note || "-")}</td>
+                        ${adminActionCell}
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function renderStudentsTable() {
+            const search = document.getElementById("search-student").value.toLowerCase().trim();
+            const statusFilter = document.getElementById("filter-student-status").value;
+
+            // Hitung total pemasukan per siswa dari daftar transaksi
+            const incomeByStudent = {};
+            STUDENT_NAMES.forEach(name => incomeByStudent[name] = 0);
+
+            transactionsData.forEach(tx => {
+                if (tx.type === "MASUK" && incomeByStudent.hasOwnProperty(tx.name)) {
+                    incomeByStudent[tx.name] += (Number(tx.amount) || 0);
+                }
+            });
+
+            const tbody = document.getElementById("students-tbody");
+            const rows = [];
+
+            STUDENT_NAMES.forEach((name, index) => {
+                const isPaid = Boolean(manualPaidStatus[name]);
+                const totalPaid = incomeByStudent[name] || 0;
+
+                if (search && !name.toLowerCase().includes(search)) return;
+                if (statusFilter === "LUNAS" && !isPaid) return;
+                if (statusFilter === "BELUM" && isPaid) return;
+
+                const statusBadge = isPaid
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">
+                           <i class="fa-solid fa-circle-check"></i> Lunas
+                       </span>`
+                    : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">
+                           <i class="fa-regular fa-clock"></i> Belum Lunas
+                       </span>`;
+
+                // Jika Admin login, status bisa diklik untuk toggle Lunas / Belum Lunas
+                const statusCellContent = isAdmin
+                    ? `<button onclick="toggleStudentPaidStatus('${escapeHtml(name)}')" title="Klik untuk ubah status Lunas/Belum Lunas"
+                               class="hover:scale-105 active:scale-95 transition cursor-pointer">
+                           ${statusBadge}
+                       </button>`
+                    : statusBadge;
+
+                rows.push(`
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-2.5 px-3 text-center text-slate-500 font-medium">${index + 1}</td>
+                        <td class="py-2.5 px-3 font-medium text-slate-900">${escapeHtml(name)}</td>
+                        <td class="py-2.5 px-3 text-right font-semibold ${totalPaid > 0 ? 'text-emerald-600' : 'text-slate-400'} whitespace-nowrap">
+                            ${formatRupiah(totalPaid)}
                         </td>
-                        <td class="py-3.5 px-4 text-right font-bold whitespace-nowrap ${amountClass}">
-                            ${prefix} ${formatRupiah(tx.amount)}
-                        </td>
-                        <td class="py-3.5 px-4 text-center admin-only-col ${isAdmin ? '' : 'hidden'} no-print">
-                            <button onclick="openConfirmDeleteModal('${tx.id}', '${tx.description.replace(/'/g, "\\'")}')" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition cursor-pointer" title="Hapus Transaksi">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
+                        <td class="py-2.5 px-3 text-center whitespace-nowrap">${statusCellContent}</td>
+                    </tr>
+                `);
+            });
+
+            if (rows.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="py-8 text-center text-slate-400 text-xs">
+                            Tidak ada siswa yang sesuai pencarian/filter.
                         </td>
                     </tr>
                 `;
-            }).join('');
-
-            lucide.createIcons();
+            } else {
+                tbody.innerHTML = rows.join("");
+            }
         }
 
         // ==========================================
-        // AKSI ADMIN: CHECKLIST MINGGU & PEMBAYARAN
-        // ==========================================
-        window.toggleStudentWeek = async function(studentId, weekKey) {
-            if (!isAdmin) return;
-            const student = studentsData.find(s => s.id === studentId);
-            if (!student) return;
-
-            const currentVal = Boolean(student[weekKey]);
-            const newVal = !currentVal;
-            const weekNum = weekKey.replace('w', '');
-            const todayStr = new Date().toISOString().split('T')[0];
-
-            try {
-                if (db && currentUser) {
-                    const studentRef = doc(db, 'artifacts', appId, 'public', 'data', 'tkro1_students', studentId);
-                    const updatedTotal = Math.max(0, (Number(student.totalPaid) || 0) + (newVal ? weeklyTariff : -weeklyTariff));
-
-                    await updateDoc(studentRef, {
-                        [weekKey]: newVal,
-                        totalPaid: updatedTotal
-                    });
-
-                    // Catat otomatis ke mutasi kas saat dicentang bayar
-                    if (newVal) {
-                        const txCol = collection(db, 'artifacts', appId, 'public', 'data', 'tkro1_transactions');
-                        await addDoc(txCol, {
-                            type: 'pemasukan',
-                            category: 'Kas Siswa',
-                            description: `Iuran Kas Minggu ${weekNum} - ${student.name}`,
-                            amount: weeklyTariff,
-                            date: todayStr,
-                            studentId: studentId,
-                            createdAt: Date.now()
-                        });
-                        showToast(`Kas Minggu ${weekNum} (${student.name}) tercatat!`);
-                    } else {
-                        showToast(`Checklist Minggu ${weekNum} (${student.name}) dibatalkan.`, 'info');
-                    }
-                }
-            } catch (err) {
-                console.error(err);
-                showToast("Gagal memperbarui data kas siswa.", "error");
-            }
-        };
-
-        // Modal Bayar Kas Custom per Siswa
-        window.openStudentPayModal = function(studentId) {
-            if (!isAdmin) return;
-            const student = studentsData.find(s => s.id === studentId);
-            if (!student) return;
-
-            document.getElementById('pay-student-id').value = student.id;
-            document.getElementById('pay-student-name').textContent = `${student.no}. ${student.name}`;
-            document.getElementById('pay-amount').value = weeklyTariff;
-            document.getElementById('pay-note').value = `Setoran Kas Kelas - ${student.name}`;
-            document.getElementById('pay-date').value = new Date().toISOString().split('T')[0];
-
-            const modal = document.getElementById('modal-student-pay');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        };
-
-        window.closeStudentPayModal = function() {
-            const modal = document.getElementById('modal-student-pay');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        };
-
-        window.setQuickPayAmount = function(val) {
-            document.getElementById('pay-amount').value = val;
-        };
-
-        window.handleStudentPaySubmit = async function(e) {
-            e.preventDefault();
-            if (!isAdmin) return;
-
-            const studentId = document.getElementById('pay-student-id').value;
-            const amount = Number(document.getElementById('pay-amount').value);
-            const note = document.getElementById('pay-note').value.trim();
-            const date = document.getElementById('pay-date').value;
-
-            const student = studentsData.find(s => s.id === studentId);
-            if (!student || amount <= 0) return;
-
-            try {
-                if (db && currentUser) {
-                    const studentRef = doc(db, 'artifacts', appId, 'public', 'data', 'tkro1_students', studentId);
-                    await updateDoc(studentRef, {
-                        totalPaid: (Number(student.totalPaid) || 0) + amount
-                    });
-
-                    const txCol = collection(db, 'artifacts', appId, 'public', 'data', 'tkro1_transactions');
-                    await addDoc(txCol, {
-                        type: 'pemasukan',
-                        category: 'Kas Siswa',
-                        description: note,
-                        amount: amount,
-                        date: date,
-                        studentId: studentId,
-                        createdAt: Date.now()
-                    });
-                }
-                closeStudentPayModal();
-                showToast(`Setoran ${formatRupiah(amount)} dari ${student.name} tersimpan!`);
-            } catch (err) {
-                console.error(err);
-                showToast("Gagal menyimpan pembayaran.", "error");
-            }
-        };
-
-        // ==========================================
-        // AKSI ADMIN: PEMASUKAN LAIN & PENGELUARAN
-        // ==========================================
-        window.openTransactionModal = function(type) {
-            if (!isAdmin) return;
-            document.getElementById('tx-type').value = type;
-            document.getElementById('tx-desc').value = '';
-            document.getElementById('tx-amount').value = '';
-            document.getElementById('tx-date').value = new Date().toISOString().split('T')[0];
-
-            const header = document.getElementById('tx-modal-header');
-            const title = document.getElementById('tx-modal-title');
-            const submitBtn = document.getElementById('tx-submit-btn');
-
-            if (type === 'pemasukan') {
-                header.className = "bg-emerald-600 text-white px-6 py-4 flex items-center justify-between";
-                title.textContent = "Catat Pemasukan Tambahan";
-                submitBtn.className = "px-5 py-2.5 text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl shadow cursor-pointer";
-            } else {
-                header.className = "bg-rose-600 text-white px-6 py-4 flex items-center justify-between";
-                title.textContent = "Catat Pengeluaran Kas Kelas";
-                submitBtn.className = "px-5 py-2.5 text-sm font-bold bg-rose-600 hover:bg-rose-500 text-white rounded-xl shadow cursor-pointer";
-            }
-
-            const modal = document.getElementById('modal-transaction');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        };
-
-        window.closeTransactionModal = function() {
-            const modal = document.getElementById('modal-transaction');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        };
-
-        window.handleTransactionSubmit = async function(e) {
-            e.preventDefault();
-            if (!isAdmin) return;
-
-            const type = document.getElementById('tx-type').value;
-            const description = document.getElementById('tx-desc').value.trim();
-            const amount = Number(document.getElementById('tx-amount').value);
-            const date = document.getElementById('tx-date').value;
-
-            if (!description || amount <= 0) return;
-
-            try {
-                if (db && currentUser) {
-                    const txCol = collection(db, 'artifacts', appId, 'public', 'data', 'tkro1_transactions');
-                    await addDoc(txCol, {
-                        type: type,
-                        category: type === 'pemasukan' ? 'Pemasukan Lain' : 'Pengeluaran Kelas',
-                        description: description,
-                        amount: amount,
-                        date: date,
-                        createdAt: Date.now()
-                    });
-                }
-                closeTransactionModal();
-                showToast(type === 'pemasukan' ? "Pemasukan berhasil dicatat!" : "Pengeluaran kas berhasil dicatat!");
-            } catch (err) {
-                console.error(err);
-                showToast("Gagal menyimpan transaksi.", "error");
-            }
-        };
-
-        // Hapus Transaksi (Admin)
-        window.openConfirmDeleteModal = function(txId, desc) {
-            if (!isAdmin) return;
-            document.getElementById('delete-tx-id').value = txId;
-            document.getElementById('confirm-delete-text').textContent = `Anda yakin ingin menghapus transaksi "${desc}"? Saldo kas akan otomatis disesuaikan.`;
-            const modal = document.getElementById('modal-confirm-delete');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        };
-
-        window.closeConfirmDeleteModal = function() {
-            const modal = document.getElementById('modal-confirm-delete');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        };
-
-        window.confirmDeleteTransaction = async function() {
-            if (!isAdmin) return;
-            const txId = document.getElementById('delete-tx-id').value;
-            if (!txId) return;
-
-            try {
-                if (db && currentUser) {
-                    const txRef = doc(db, 'artifacts', appId, 'public', 'data', 'tkro1_transactions', txId);
-                    await deleteDoc(txRef);
-                }
-                closeConfirmDeleteModal();
-                showToast("Transaksi berhasil dihapus.", "info");
-            } catch (err) {
-                console.error(err);
-                showToast("Gagal menghapus transaksi.", "error");
-            }
-        };
-
-        // Pengaturan Tarif Kas Mingguan
-        window.openNominalSettingModal = function() {
-            if (!isAdmin) return;
-            const modal = document.getElementById('modal-tarif');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        };
-
-        window.closeNominalSettingModal = function() {
-            const modal = document.getElementById('modal-tarif');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        };
-
-        window.handleTarifSubmit = async function(e) {
-            e.preventDefault();
-            if (!isAdmin) return;
-            const newTarif = Number(document.getElementById('input-tarif-mingguan').value);
-            if (newTarif < 500) return;
-
-            try {
-                if (db && currentUser) {
-                    const configRef = doc(db, 'artifacts', appId, 'public', 'data', 'tkro1_config', 'settings');
-                    await setDoc(configRef, { weeklyTariff: newTarif }, { merge: true });
-                }
-                weeklyTariff = newTarif;
-                closeNominalSettingModal();
-                showToast(`Tarif kas mingguan diperbarui menjadi ${formatRupiah(newTarif)}`);
-            } catch (err) {
-                console.error(err);
-                showToast("Gagal memperbarui tarif.", "error");
-            }
-        };
-
-        // ==========================================
-        // AUTENTIKASI LOGIN / LOGOUT ADMIN
+        // 5. FITUR AUTENTIKASI ADMIN (LOGIN / LOGOUT)
         // ==========================================
         window.openLoginModal = function() {
-            document.getElementById('login-error').classList.add('hidden');
-            document.getElementById('login-username').value = '';
-            document.getElementById('login-password').value = '';
-            const modal = document.getElementById('modal-login');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            setTimeout(() => document.getElementById('login-username').focus(), 100);
+            document.getElementById("login-modal").classList.remove("hidden");
+            document.getElementById("login-username").focus();
         };
 
         window.closeLoginModal = function() {
-            const modal = document.getElementById('modal-login');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            document.getElementById("login-modal").classList.add("hidden");
         };
 
         window.togglePasswordVisibility = function() {
-            const input = document.getElementById('login-password');
-            input.type = input.type === 'password' ? 'text' : 'password';
+            const pwdInput = document.getElementById("login-password");
+            const eyeIcon = document.getElementById("eye-icon");
+            if (pwdInput.type === "password") {
+                pwdInput.type = "text";
+                eyeIcon.classList.replace("fa-eye", "fa-eye-slash");
+            } else {
+                pwdInput.type = "password";
+                eyeIcon.classList.replace("fa-eye-slash", "fa-eye");
+            }
         };
 
-        window.handleLoginSubmit = function(e) {
+        window.handleAdminLogin = function(e) {
             e.preventDefault();
-            const user = document.getElementById('login-username').value.trim();
-            const pass = document.getElementById('login-password').value;
+            const userVal = document.getElementById("login-username").value.trim();
+            const passVal = document.getElementById("login-password").value;
 
-            if (user === ADMIN_USER && pass === ADMIN_PASS) {
+            if (userVal === ADMIN_CREDENTIALS.username && passVal === ADMIN_CREDENTIALS.password) {
                 isAdmin = true;
-                sessionStorage.setItem("tkro1_admin_logged_in", "true");
                 closeLoginModal();
-                renderAll();
-                showToast("Berhasil masuk sebagai Admin Kas XII TKRO 1!");
+                updateAdminUIState();
+                showToast("Berhasil login sebagai Admin Kelas XII TKRO 1!", "success");
+                document.getElementById("login-username").value = "";
+                document.getElementById("login-password").value = "";
             } else {
-                document.getElementById('login-error').classList.remove('hidden');
+                showToast("Username atau Password Admin salah!", "error");
             }
         };
 
-        window.handleLogout = function() {
+        window.logoutAdmin = function() {
             isAdmin = false;
-            sessionStorage.removeItem("tkro1_admin_logged_in");
-            renderAll();
-            showToast("Anda keluar dari Mode Admin.", "info");
+            updateAdminUIState();
+            showToast("Anda telah logout. Kembali ke mode lihat publik.", "info");
         };
 
-        // ==========================================
-        // NAVIGASI TAB & EXPORT CSV
-        // ==========================================
-        window.switchTab = function(tabName) {
-            currentTab = tabName;
-            const secSiswa = document.getElementById('section-siswa');
-            const secMutasi = document.getElementById('section-mutasi');
-            const btnSiswa = document.getElementById('tab-btn-siswa');
-            const btnMutasi = document.getElementById('tab-btn-mutasi');
+        function updateAdminUIState() {
+            const adminPanel = document.getElementById("admin-panel");
+            const btnOpenLogin = document.getElementById("btn-open-login");
+            const btnLogout = document.getElementById("btn-logout");
+            const roleBadge = document.getElementById("role-badge");
+            const webhookHint = document.getElementById("webhook-role-hint");
 
-            if (tabName === 'siswa') {
-                secSiswa.classList.remove('hidden');
-                secMutasi.classList.add('hidden');
-                btnSiswa.className = "flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-900 text-white shadow-sm cursor-pointer";
-                btnMutasi.className = "flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-600 hover:bg-slate-100 cursor-pointer";
+            if (isAdmin) {
+                adminPanel.classList.remove("hidden");
+                btnOpenLogin.classList.add("hidden");
+                btnLogout.classList.remove("hidden");
+                roleBadge.className = "bg-amber-500/20 text-amber-300 border border-amber-400/40 text-xs font-semibold px-2.5 py-0.5 rounded-full";
+                roleBadge.innerHTML = `<i class="fa-solid fa-user-shield mr-1"></i>Mode Admin Aktif`;
+                if (webhookHint) webhookHint.textContent = "Anda login sebagai Admin. URL Webhook dapat disimpan permanen.";
             } else {
-                secSiswa.classList.add('hidden');
-                secMutasi.classList.remove('hidden');
-                btnMutasi.className = "flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-900 text-white shadow-sm cursor-pointer";
-                btnSiswa.className = "flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-600 hover:bg-slate-100 cursor-pointer";
+                adminPanel.classList.add("hidden");
+                btnOpenLogin.classList.remove("hidden");
+                btnLogout.classList.add("hidden");
+                roleBadge.className = "bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-semibold px-2.5 py-0.5 rounded-full";
+                roleBadge.innerHTML = `<i class="fa-solid fa-eye mr-1"></i>Mode Publik (Lihat Saja)`;
+                if (webhookHint) webhookHint.textContent = "Login sebagai Admin terlebih dahulu untuk menyimpan URL Webhook.";
+            }
+
+            refreshAllUI();
+        }
+
+        // ==========================================
+        // 6. OPERASI ADMIN (TAMBAH, HAPUS, UBAH STATUS)
+        // ==========================================
+        window.toggleStudentSelect = function() {
+            const type = document.getElementById("tx-type").value;
+            const studentWrapper = document.getElementById("student-select-wrapper");
+            const descWrapper = document.getElementById("expense-desc-wrapper");
+
+            if (type === "MASUK") {
+                studentWrapper.classList.remove("hidden");
+                descWrapper.classList.add("hidden");
+            } else {
+                studentWrapper.classList.add("hidden");
+                descWrapper.classList.remove("hidden");
             }
         };
 
-        window.exportToCSV = function() {
-            let csvContent = "LAPORAN KAS KELAS XII TKRO 1 - SMK 11 MARET CIKARANG BARAT\n";
-            csvContent += "Wali Kelas: Bu Tita\n\n";
-            csvContent += "No,Nama Siswa,Minggu 1,Minggu 2,Minggu 3,Minggu 4,Total Masuk (Rp)\n";
+        window.handleAddTransaction = async function(e) {
+            e.preventDefault();
+            if (!isAdmin) {
+                showToast("Akses ditolak! Hanya Admin yang dapat menambah transaksi.", "error");
+                return;
+            }
 
-            studentsData.forEach(s => {
-                csvContent += `${s.no},"${s.name}",${s.w1 ? 'Lunas' : 'Belum'},${s.w2 ? 'Lunas' : 'Belum'},${s.w3 ? 'Lunas' : 'Belum'},${s.w4 ? 'Lunas' : 'Belum'},${s.totalPaid || 0}\n`;
-            });
+            const type = document.getElementById("tx-type").value;
+            const amount = parseInt(document.getElementById("tx-amount").value, 10);
+            const date = document.getElementById("tx-date").value;
+            const note = document.getElementById("tx-note").value.trim();
 
-            csvContent += "\nRIWAYAT MUTASI KAS\n";
-            csvContent += "Tanggal,Kategori,Keterangan,Tipe,Nominal (Rp)\n";
-            transactionsData.forEach(tx => {
-                csvContent += `${tx.date},"${tx.category || ''}","${tx.description}",${tx.type.toUpperCase()},${tx.amount}\n`;
-            });
+            let name = "";
+            if (type === "MASUK") {
+                const selectedStudent = document.getElementById("tx-student").value;
+                if (!selectedStudent) {
+                    showToast("Silakan pilih nama siswa terlebih dahulu.", "error");
+                    return;
+                }
+                name = selectedStudent === "UMUM" ? (note || "Pemasukan Kas Umum") : selectedStudent;
+            } else {
+                name = document.getElementById("tx-desc").value.trim();
+                if (!name) {
+                    showToast("Silakan isi keterangan pengeluaran.", "error");
+                    return;
+                }
+            }
 
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement("a");
-            link.setAttribute("href", url);
-            link.setAttribute("download", `Laporan_Kas_XII_TKRO_1_${new Date().toISOString().split('T')[0]}.csv`);
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            showToast("File laporan CSV berhasil diunduh!");
+            if (isNaN(amount) || amount <= 0) {
+                showToast("Nominal harus lebih dari Rp 0.", "error");
+                return;
+            }
+
+            const btnSubmit = document.getElementById("btn-submit-tx");
+            btnSubmit.disabled = true;
+            btnSubmit.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...`;
+
+            try {
+                const newTx = {
+                    date,
+                    name,
+                    type,
+                    amount,
+                    note: note || (type === "MASUK" ? "Iuran Kas Kelas" : "Pengeluaran Kelas"),
+                    createdAt: Date.now()
+                };
+
+                if (db && currentUser) {
+                    const txColRef = collection(db, 'artifacts', appId, 'public', 'data', 'transactions');
+                    await addDoc(txColRef, newTx);
+
+                    // Jika siswa membayar kas, otomatis tandai Lunas (bisa diubah manual kapan saja)
+                    if (type === "MASUK" && STUDENT_NAMES.includes(name)) {
+                        const updatedPaid = { ...manualPaidStatus, [name]: true };
+                        const metaRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'class_meta');
+                        await setDoc(metaRef, { paidStatus: updatedPaid }, { merge: true });
+                    }
+                } else {
+                    transactionsData.push({ id: String(Date.now()), ...newTx });
+                    if (type === "MASUK" && STUDENT_NAMES.includes(name)) {
+                        manualPaidStatus[name] = true;
+                    }
+                    refreshAllUI();
+                }
+
+                // Kirim ke Google Spreadsheet Webhook jika URL dikonfigurasi
+                if (webhookUrl) {
+                    sendToGoogleSheetWebhook(newTx);
+                }
+
+                // Reset form input
+                document.getElementById("tx-amount").value = "";
+                document.getElementById("tx-note").value = "";
+                document.getElementById("tx-desc").value = "";
+                document.getElementById("tx-student").value = "";
+
+                showToast("Transaksi kas berhasil disimpan!", "success");
+            } catch (err) {
+                console.error("Gagal menyimpan transaksi:", err);
+                showToast("Terjadi kesalahan saat menyimpan transaksi.", "error");
+            } finally {
+                btnSubmit.disabled = false;
+                btnSubmit.innerHTML = `<i class="fa-solid fa-plus-circle"></i> <span>Simpan Transaksi Kas</span>`;
+            }
         };
 
-        // Jalankan saat halaman dimuat
-        window.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
-            initFirebase();
+        window.toggleStudentPaidStatus = async function(studentName) {
+            if (!isAdmin) return;
+            const currentStatus = Boolean(manualPaidStatus[studentName]);
+            const nextStatus = !currentStatus;
+
+            try {
+                const updatedPaid = { ...manualPaidStatus, [studentName]: nextStatus };
+                if (db && currentUser) {
+                    const metaRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'class_meta');
+                    await setDoc(metaRef, { paidStatus: updatedPaid }, { merge: true });
+                } else {
+                    manualPaidStatus = updatedPaid;
+                    renderStudentsTable();
+                    renderKPIAndTransactions();
+                }
+                showToast(`Status ${studentName}: ${nextStatus ? "LUNAS" : "BELUM LUNAS"}`, "info");
+            } catch (err) {
+                console.error("Gagal mengubah status siswa:", err);
+                showToast("Gagal memperbarui status pembayaran siswa.", "error");
+            }
+        };
+
+        window.requestDeleteTransaction = function(txId) {
+            if (!isAdmin) return;
+            pendingDeleteId = txId;
+            document.getElementById("delete-modal").classList.remove("hidden");
+        };
+
+        window.closeDeleteModal = function() {
+            pendingDeleteId = null;
+            document.getElementById("delete-modal").classList.add("hidden");
+        };
+
+        document.getElementById("btn-confirm-delete").addEventListener("click", async () => {
+            if (!isAdmin || !pendingDeleteId) return;
+            const targetId = pendingDeleteId;
+            closeDeleteModal();
+
+            try {
+                if (db && currentUser) {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'transactions', targetId);
+                    await deleteDoc(docRef);
+                } else {
+                    transactionsData = transactionsData.filter(t => t.id !== targetId);
+                    refreshAllUI();
+                }
+                showToast("Transaksi berhasil dihapus.", "success");
+            } catch (err) {
+                console.error("Gagal menghapus transaksi:", err);
+                showToast("Gagal menghapus transaksi.", "error");
+            }
+        });
+
+        // ==========================================
+        // 7. INTEGRASI GOOGLE SPREADSHEET (CSV, COPY, WEBHOOK)
+        // ==========================================
+        window.exportTransactionsCSV = function() {
+            let runningBalance = 0;
+            const rows = [
+                ["LAPORAN KAS KELAS XII TKRO 1 - SMK 11 MARET CIKARANG BARAT"],
+                ["Wali Kelas: Bu Tita"],
+                [],
+                ["No", "Tanggal", "Nama Siswa / Keterangan", "Jenis Transaksi", "Nominal (Rp)", "Saldo Akhir (Rp)", "Catatan"]
+            ];
+
+            transactionsData.forEach((tx, idx) => {
+                const amt = Number(tx.amount) || 0;
+                runningBalance += tx.type === "MASUK" ? amt : -amt;
+                rows.push([
+                    idx + 1,
+                    tx.date,
+                    `"${(tx.name || "").replace(/"/g, '""')}"`,
+                    tx.type === "MASUK" ? "Pemasukan" : "Pengeluaran",
+                    amt,
+                    runningBalance,
+                    `"${(tx.note || "").replace(/"/g, '""')}"`
+                ]);
+            });
+
+            downloadCSVFile(rows.map(r => r.join(",")).join("\n"), "Laporan_Kas_XII_TKRO_1.csv");
+            showToast("File CSV Laporan Transaksi berhasil diunduh!", "success");
+        };
+
+        window.exportStudentsCSV = function() {
+            const incomeByStudent = {};
+            STUDENT_NAMES.forEach(n => incomeByStudent[n] = 0);
+            transactionsData.forEach(tx => {
+                if (tx.type === "MASUK" && incomeByStudent.hasOwnProperty(tx.name)) {
+                    incomeByStudent[tx.name] += (Number(tx.amount) || 0);
+                }
+            });
+
+            const rows = [
+                ["REKAP IURAN KAS 24 SISWA - KELAS XII TKRO 1"],
+                ["SMK 11 MARET CIKARANG BARAT | Wali Kelas: Bu Tita"],
+                [],
+                ["No", "Nama Siswa", "Total Iuran Masuk (Rp)", "Status Pembayaran"]
+            ];
+
+            STUDENT_NAMES.forEach((name, idx) => {
+                rows.push([
+                    idx + 1,
+                    `"${name}"`,
+                    incomeByStudent[name] || 0,
+                    manualPaidStatus[name] ? "Lunas" : "Belum Lunas"
+                ]);
+            });
+
+            downloadCSVFile(rows.map(r => r.join(",")).join("\n"), "Rekap_24_Siswa_XII_TKRO_1.csv");
+            showToast("File CSV Rekap 24 Siswa berhasil diunduh!", "success");
+        };
+
+        function downloadCSVFile(csvContent, filename) {
+            const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Salin tabel format TSV (Tab-Separated Values) agar langsung rapi menjadi kolom-kolom saat di-Paste ke Google Sheets
+        window.copyTableForSpreadsheet = function() {
+            let runningBalance = 0;
+            const lines = [
+                ["No", "Tanggal", "Nama Siswa / Keterangan", "Jenis Transaksi", "Nominal (Rp)", "Saldo Akhir (Rp)", "Catatan"].join("\t")
+            ];
+
+            transactionsData.forEach((tx, idx) => {
+                const amt = Number(tx.amount) || 0;
+                runningBalance += tx.type === "MASUK" ? amt : -amt;
+                lines.push([
+                    idx + 1,
+                    tx.date,
+                    tx.name,
+                    tx.type === "MASUK" ? "Pemasukan" : "Pengeluaran",
+                    amt,
+                    runningBalance,
+                    tx.note || "-"
+                ].join("\t"));
+            });
+
+            copyTextFallback(lines.join("\n"));
+            showToast("Tabel disalin! Buka Google Spreadsheet lalu tekan Ctrl+V (Tempel).", "success");
+        };
+
+        window.openWebhookModal = function() {
+            document.getElementById("webhook-modal").classList.remove("hidden");
+        };
+
+        window.closeWebhookModal = function() {
+            document.getElementById("webhook-modal").classList.add("hidden");
+        };
+
+        window.copyAppsScriptCode = function() {
+            const code = document.getElementById("apps-script-code").textContent;
+            copyTextFallback(code);
+            showToast("Kode Google Apps Script berhasil disalin!", "success");
+        };
+
+        window.saveWebhookUrl = async function() {
+            if (!isAdmin) {
+                showToast("Login sebagai Admin terlebih dahulu untuk menyimpan URL Webhook.", "error");
+                return;
+            }
+            const urlVal = document.getElementById("webhook-url-input").value.trim();
+            try {
+                if (db && currentUser) {
+                    const metaRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'class_meta');
+                    await setDoc(metaRef, { webhookUrl: urlVal }, { merge: true });
+                }
+                webhookUrl = urlVal;
+                showToast("URL Webhook Google Spreadsheet berhasil disimpan!", "success");
+            } catch (err) {
+                console.error("Gagal menyimpan URL webhook:", err);
+                showToast("Gagal menyimpan URL Webhook.", "error");
+            }
+        };
+
+        async function sendToGoogleSheetWebhook(tx) {
+            if (!webhookUrl) return;
+            try {
+                let currentBal = 0;
+                transactionsData.forEach(t => {
+                    currentBal += t.type === "MASUK" ? Number(t.amount) : -Number(t.amount);
+                });
+                await fetch(webhookUrl, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        tanggal: tx.date,
+                        nama: tx.name,
+                        jenis: tx.type === "MASUK" ? "Pemasukan" : "Pengeluaran",
+                        nominal: tx.amount,
+                        saldoAkhir: currentBal,
+                        catatan: tx.note
+                    })
+                });
+            } catch (err) {
+                console.warn("Sinkronisasi webhook terkendala:", err);
+            }
+        }
+
+        // ==========================================
+        // 8. UTILITAS (CLIPBOARD, TOAST, SANITIZER)
+        // ==========================================
+        function copyTextFallback(text) {
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+            } catch (err) {
+                console.error("Gagal menyalin teks:", err);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+
+            const styles = {
+                success: "bg-emerald-600 text-white border-emerald-700",
+                error: "bg-rose-600 text-white border-rose-700",
+                info: "bg-slate-800 text-white border-slate-700"
+            };
+            const icons = {
+                success: "fa-circle-check",
+                error: "fa-circle-exclamation",
+                info: "fa-circle-info"
+            };
+
+            toast.className = `${styles[type] || styles.info} border px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2.5 pointer-events-auto transition-all duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base shrink-0"></i><span>${escapeHtml(message)}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateY(8px)";
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // ==========================================
+        // 9. INISIALISASI HALAMAN SAAT DIMUAT
+        // ==========================================
+        function populateStudentDropdown() {
+            const selectEl = document.getElementById("tx-student");
+            STUDENT_NAMES.forEach((name, idx) => {
+                const opt = document.createElement("option");
+                opt.value = name;
+                opt.textContent = `${idx + 1}. ${name}`;
+                selectEl.appendChild(opt);
+            });
+
+            // Set tanggal hari ini secara default
+            const today = new Date().toISOString().split("T")[0];
+            document.getElementById("tx-date").value = today;
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            populateStudentDropdown();
+            refreshAllUI();
+            initFirebaseApp();
         });
     </script>
 </body>
